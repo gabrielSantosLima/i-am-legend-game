@@ -1,0 +1,10 @@
+
+# Local-only files (harness)
+PLAN.md
+NOTES.md
+.env
+.env.*
+dist/
+node_modules/
+.DS_Store
+*.log
