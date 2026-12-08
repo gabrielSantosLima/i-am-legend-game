@@ -20,11 +20,12 @@ sobrevivência e defesa de torres.
 
 ## Status
 
-Protótipo jogável. O loop da casa agora inclui fortificação em níveis, gerador
-com combustível, combate com estaca, ondas noturnas, pesquisa com habilidades,
-dois aliados e um final roteirizado. Mercado, biblioteca e poço de cremação são
-distritos exploráveis da rua. Os interiores ainda precisam de passes dedicados
-de design.
+Protótipo jogável de campanha. O loop da casa inclui fortificação em níveis,
+gerador com combustível, combate com estaca, ondas noturnas, pesquisa com
+habilidades, dois aliados e um final roteirizado. Mercado, biblioteca e poço de
+cremação são locais exploráveis separados, montados com objetos, e a run salva
+automaticamente para continuar pelo menu. A arte dos interiores ainda ganha com
+passes dedicados de design.
 
 ## Requisitos
 

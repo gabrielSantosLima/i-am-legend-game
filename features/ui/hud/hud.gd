@@ -83,6 +83,13 @@ func _ready() -> void:
 
 
 func _build() -> void:
+	var vignette := TextureRect.new()
+	vignette.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	vignette.texture = load("res://assets/fx/vignette.png")
+	vignette.stretch_mode = TextureRect.STRETCH_SCALE
+	vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(vignette)
+
 	var clock := Control.new()
 	clock.set_script(load("res://features/ui/hud/day_clock.gd"))
 	clock.position = Vector2(532, 4)

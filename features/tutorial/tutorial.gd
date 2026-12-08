@@ -9,6 +9,7 @@ const GENERATOR_SCRIPT := preload("res://features/tutorial/generator.gd")
 const RESEARCH_SCRIPT := preload("res://features/tutorial/research_station.gd")
 const ENEMY_SCENE := preload("res://features/tutorial/vampire_placeholder.tscn")
 const OFFER_SCRIPT := preload("res://features/tutorial/companion_offer.gd")
+const DOOR_SCRIPT := preload("res://features/world/explore/return_door.gd")
 const MAIN_MENU_SCENE := "res://features/ui/main_menu/main_menu.tscn"
 const ENDING_SCENE := "res://features/ending/ending.tscn"
 
@@ -27,7 +28,12 @@ var _barricades: Array[Area2D] = []
 
 
 func _ready() -> void:
-	GameState.new_game()
+	if not GameState.get_flag("in_run", false):
+		GameState.new_game()
+		GameState.set_flag("in_run", true)
+		GameClock.start(1)
+	elif not GameClock.running:
+		GameClock.running = true
 	_build_world()
 	_build_lights()
 	_create_barricade("window_left", "window", Vector2(200, 250))
@@ -56,8 +62,13 @@ func _ready() -> void:
 	Events.phase_changed.connect(_on_phase_changed)
 	Events.night_survived.connect(_on_night_survived)
 	Events.resource_changed.connect(_on_resource_changed)
-	GameClock.start(1)
+	if GameState.get_flag("has_ruth", false):
+		_spawn_ally("ruth")
+	elif GameState.get_flag("has_dog", false):
+		_spawn_ally("dog")
 	Events.objective_changed.emit("Leave the house and gather wood outside.")
+	if GameClock.is_night():
+		_on_phase_changed(DayCycle.Phase.NIGHT)
 
 
 func _build_world() -> void:
@@ -123,6 +134,18 @@ func _build_world() -> void:
 	_add_sprite("res://assets/environment/props/bones.png", Vector2(2260, 292), -7)
 	_add_sprite("res://assets/environment/props/crane.png", Vector2(2300, 236), -7)
 	_add_sprite("res://assets/environment/street/sign.png", Vector2(2160, 276), -7)
+	_create_door(
+		Vector2(1580, 300), "E  Enter the market", "res://features/world/explore/market.tscn"
+	)
+	_create_door(
+		Vector2(1980, 300),
+		"E  Enter the library",
+		"res://features/world/explore/library.tscn",
+		true
+	)
+	_create_door(
+		Vector2(2160, 300), "E  Enter the cremation pit", "res://features/world/explore/pit.tscn"
+	)
 
 	_add_sprite("res://assets/environment/props/sofa.png", Vector2(40, 276), -5)
 	_add_sprite("res://assets/environment/props/rug.png", Vector2(50, 300), -7)
@@ -137,6 +160,9 @@ func _build_world() -> void:
 	_add_collision(Rect2(-20, 0, 20, 360))
 	_add_collision(Rect2(WORLD_WIDTH, 0, 20, 360))
 	_add_collision(Rect2(760, 60, 40, 140))
+	_add_occluder(Rect2(760, 60, 40, 140))
+	_add_occluder(Rect2(0, 0, 20, 360))
+	_add_occluder(Rect2(WORLD_WIDTH - 20, 0, 20, 360))
 
 
 func _build_lights() -> void:
@@ -147,7 +173,15 @@ func _build_lights() -> void:
 
 func _add_sprite(path: String, position: Vector2, z: int = 0) -> Sprite2D:
 	var sprite := Sprite2D.new()
-	sprite.texture = load(path)
+	var texture: Texture2D = load(path)
+	var normal_path := path.replace(".png", "_n.png")
+	if ResourceLoader.exists(normal_path):
+		var canvas := CanvasTexture.new()
+		canvas.diffuse_texture = texture
+		canvas.normal_texture = load(normal_path)
+		sprite.texture = canvas
+	else:
+		sprite.texture = texture
 	sprite.centered = false
 	sprite.position = position
 	sprite.z_index = z
@@ -165,6 +199,22 @@ func _add_tile(path: String, rect: Rect2) -> void:
 	sprite.position = rect.position
 	sprite.z_index = -10
 	add_child(sprite)
+
+
+func _add_occluder(rect: Rect2) -> void:
+	var occluder := LightOccluder2D.new()
+	var polygon := OccluderPolygon2D.new()
+	polygon.polygon = PackedVector2Array(
+		[
+			Vector2(0, 0),
+			Vector2(rect.size.x, 0),
+			Vector2(rect.size.x, rect.size.y),
+			Vector2(0, rect.size.y),
+		]
+	)
+	occluder.occluder = polygon
+	occluder.position = rect.position
+	add_child(occluder)
 
 
 func _add_collision(rect: Rect2) -> void:
@@ -214,6 +264,18 @@ func _create_barricade(opening_id: String, kind: String, position: Vector2) -> v
 	_barricades.append(barricade)
 
 
+func _create_door(
+	position: Vector2, prompt: String, target: String, requires_key: bool = false
+) -> void:
+	var door := Area2D.new()
+	door.set_script(DOOR_SCRIPT)
+	door.position = position
+	door.prompt = prompt
+	door.target_scene = target
+	door.requires_key = requires_key
+	add_child(door)
+
+
 func _create_generator(position: Vector2) -> void:
 	var generator := Area2D.new()
 	generator.set_script(GENERATOR_SCRIPT)
@@ -250,6 +312,7 @@ func _on_phase_changed(phase: int) -> void:
 		if not _horde_spawned:
 			_horde_spawned = true
 			_spawn_horde()
+		SaveService.save_game(1)
 	else:
 		_night = false
 		_tween_ambient(Color.WHITE, 1.0)
@@ -257,6 +320,7 @@ func _on_phase_changed(phase: int) -> void:
 
 func _on_night_survived(day: int) -> void:
 	_horde_spawned = false
+	SaveService.save_game(1)
 	Events.objective_changed.emit("You survived. Day %d begins." % (day + 1))
 	for enemy: Node in _enemies.get_children():
 		if enemy.has_method("burn"):
@@ -265,6 +329,15 @@ func _on_night_survived(day: int) -> void:
 		_spawn_offer(Vector2(1100, 300), "dog")
 	if day >= 4 and not GameState.get_flag("has_ruth", false):
 		_spawn_offer(Vector2(1400, 300), "ruth")
+
+
+func _spawn_ally(kind: String) -> void:
+	var ally := Node2D.new()
+	ally.set_script(load("res://features/tutorial/ally.gd"))
+	ally.kind = kind
+	ally.setup($Player)
+	add_child(ally)
+	ally.position = Vector2(180, 300)
 
 
 func _spawn_offer(position: Vector2, kind: String) -> void:

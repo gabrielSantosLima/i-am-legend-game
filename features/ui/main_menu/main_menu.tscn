@@ -58,6 +58,12 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Start"
 
+[node name="ContinueButton" type="Button" parent="Layout"]
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Continue"
+
 [node name="SandboxButton" type="Button" parent="Layout"]
 custom_minimum_size = Vector2(240, 40)
 layout_mode = 2

@@ -20,11 +20,12 @@ de juegos de supervivencia y defensa de torres.
 
 ## Status
 
-Prototipo jugable. El bucle de la casa ahora incluye fortificación por nivele
-un generador con combustible, combate con estaca, oleadas nocturnas,
+Prototipo jugable de campaña. El bucle de la casa incluye fortificación por
+niveles, un generador con combustible, combate con estaca, oleadas nocturnas,
 investigación con habilidades, dos aliados y un final guionizado. El mercado,
-la biblioteca y el pozo de cremación son distritos explorables de la calle.
-Los interiores aún necesitan pasadas dedicadas de diseño.
+la biblioteca y el pozo de cremación son localizaciones explorables separadas,
+construidas con objetos, y la partida se guarda automáticamente para continuar
+desde el menú. El arte de interiores aún se beneficia de pasadas de diseño.
 
 ## Requisitos
 

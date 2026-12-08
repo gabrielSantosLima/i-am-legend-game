@@ -19,10 +19,11 @@ tower-defense games.
 
 ## Status
 
-Playable prototype. The house loop now includes fortification tiers, a fuel
+Playable campaign prototype. The house loop includes fortification tiers, a fuel
 generator, stake combat, night waves, research with abilities, two allies and a
-scripted ending. The market, library and cremation pit are explorable street
-districts. Locations still need dedicated interior design passes.
+scripted ending. Market, library and cremation pit are separate explorable
+locations built from objects, and the run auto-saves so it can be continued from
+the menu. Interior art still benefits from dedicated design passes.
 
 ## Requirements
 

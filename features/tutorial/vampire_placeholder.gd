@@ -111,5 +111,10 @@ func _build_frames() -> void:
 			var path := "%svampire_%s_%02d.png" % [ASSET_DIR, name, index]
 			var texture: Texture2D = load(path)
 			if texture != null:
-				frames.add_frame(name, texture)
+				var canvas := CanvasTexture.new()
+				canvas.diffuse_texture = texture
+				var normal_path := path.replace(".png", "_n.png")
+				if ResourceLoader.exists(normal_path):
+					canvas.normal_texture = load(normal_path)
+				frames.add_frame(name, canvas)
 	_sprite.sprite_frames = frames

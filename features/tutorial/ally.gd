@@ -97,7 +97,12 @@ func _build_frames() -> void:
 				var path := "res://assets/characters/dog/dog_%s_%02d.png" % [name, index]
 				var texture: Texture2D = load(path)
 				if texture != null:
-					frames.add_frame(name, texture)
+					var canvas := CanvasTexture.new()
+					canvas.diffuse_texture = texture
+					var normal_path := path.replace(".png", "_n.png")
+					if ResourceLoader.exists(normal_path):
+						canvas.normal_texture = load(normal_path)
+					frames.add_frame(name, canvas)
 	else:
 		var animations := {"idle": 4, "walk": 8, "push": 4}
 		for name: String in animations:
@@ -108,5 +113,10 @@ func _build_frames() -> void:
 				var path := "res://assets/characters/ruth/ruth_%s_%02d.png" % [name, index]
 				var texture: Texture2D = load(path)
 				if texture != null:
-					frames.add_frame(name, texture)
+					var canvas := CanvasTexture.new()
+					canvas.diffuse_texture = texture
+					var normal_path := path.replace(".png", "_n.png")
+					if ResourceLoader.exists(normal_path):
+						canvas.normal_texture = load(normal_path)
+					frames.add_frame(name, canvas)
 	_sprite.sprite_frames = frames
