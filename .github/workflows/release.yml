@@ -41,8 +41,14 @@ concurrency:
 
 jobs:
 
+  quality:
+    name: Quality
+    uses: ./.github/workflows/ci.yml
+
   release:
     name: Release
+
+    needs: quality
 
     runs-on: ubuntu-latest
     outputs:
@@ -118,4 +124,13 @@ jobs:
             --title "v$VERSION" \
             --notes-file NOTES.md \
             $PRERELEASE
+
+  build:
+    name: Build
+    needs: release
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build.yml
+    with:
+      tag: v${{ needs.release.outputs.version }}
 

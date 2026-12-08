@@ -1,0 +1,90 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://features/sandbox/lighting_sandbox.gd" id="1_sandbox"]
+[ext_resource type="Texture2D" path="res://assets/sandbox/floor.png" id="2_floor"]
+[ext_resource type="Texture2D" path="res://assets/sandbox/floor_normal.png" id="3_floor_normal"]
+[ext_resource type="Texture2D" path="res://assets/sandbox/crate.png" id="4_crate"]
+[ext_resource type="Texture2D" path="res://assets/sandbox/crate_normal.png" id="5_crate_normal"]
+[ext_resource type="Texture2D" path="res://assets/sandbox/wall.png" id="6_wall"]
+[ext_resource type="Texture2D" path="res://assets/sandbox/wall_normal.png" id="7_wall_normal"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_floor"]
+diffuse_texture = ExtResource("2_floor")
+normal_texture = ExtResource("3_floor_normal")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_wall"]
+diffuse_texture = ExtResource("6_wall")
+normal_texture = ExtResource("7_wall_normal")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_crate"]
+diffuse_texture = ExtResource("4_crate")
+normal_texture = ExtResource("5_crate_normal")
+
+[sub_resource type="Gradient" id="Gradient_light"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture_light"]
+gradient = SubResource("Gradient_light")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="OccluderPolygon2D" id="Occluder_wall"]
+polygon = PackedVector2Array(-16, -64, 16, -64, 16, 64, -16, 64)
+
+[node name="LightingSandbox" type="Node2D"]
+script = ExtResource("1_sandbox")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.07, 0.075, 0.095, 1)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.3, 0.34, 0.48, 1)
+
+[node name="Floor" type="Sprite2D" parent="."]
+texture = SubResource("CanvasTexture_floor")
+position = Vector2(320, 300)
+
+[node name="Crate" type="Sprite2D" parent="."]
+texture = SubResource("CanvasTexture_crate")
+position = Vector2(300, 280)
+scale = Vector2(2, 2)
+
+[node name="Wall" type="Sprite2D" parent="."]
+texture = SubResource("CanvasTexture_wall")
+position = Vector2(430, 240)
+
+[node name="Occluder" type="LightOccluder2D" parent="."]
+position = Vector2(430, 240)
+occluder = SubResource("Occluder_wall")
+
+[node name="WarmLight" type="PointLight2D" parent="."]
+position = Vector2(290, 200)
+color = Color(1, 0.72, 0.38, 1)
+energy = 2.0
+texture = SubResource("GradientTexture_light")
+texture_scale = 4.0
+height = 90.0
+shadow_enabled = true
+shadow_filter = 1
+
+[node name="Title" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 620.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 16
+text = "Lighting sandbox — normal-mapped sprites, shadows and ambient darkness"
+
+[node name="Hint" type="Label" parent="."]
+offset_left = 20.0
+offset_top = 328.0
+offset_right = 320.0
+offset_bottom = 352.0
+theme_override_colors/font_color = Color(0.55, 0.58, 0.66, 1)
+text = "Esc: back to menu"

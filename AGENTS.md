@@ -10,7 +10,8 @@ A web project. It runs in a browser and ships as a deployed site.
 
 | Purpose | Command |
 | --- | --- |
-| Check | Not configured yet |
+| Check | `bash scripts/check.sh` |
+| Build | `bash scripts/export_web.sh` |
 | Release | `gh workflow run release.yml -f bump=minor -f summary="..."` |
 
 ## Language rules
@@ -68,12 +69,14 @@ A web project. It runs in a browser and ships as a deployed site.
 
 ## CI and build
 
-- Recorded CI depth: `release-only`.
-- No checks are configured yet. CI fails on purpose until the check commands are
-  added to `.harness.json` and `.github/workflows/ci.yml`.
+- Recorded CI depth: `full`.
+- `CI` runs the project checks on ubuntu-latest.
+- Checks, in order:
+
+- `bash scripts/check.sh`
+- Build command: `bash scripts/export_web.sh`.
+- Build artifacts: `dist`.
 - Run the declared checks before declaring any task done.
-- This project uses `release-only`: quality gates are not enforced before
-  tagging. Treat that as a known gap.
 
 ## Deploy
 

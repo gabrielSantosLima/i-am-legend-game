@@ -19,19 +19,47 @@ tower-defense games.
 
 ## Status
 
-Repository setup only. The harness configuration, release pipeline and agent
-skills are in place; game code has not been added yet.
+Project foundation. The Godot project, architecture, day/night clock, main menu,
+pause flow, lighting sandbox, checks and web build are in place; gameplay is not
+implemented yet.
 
 ## Requirements
 
-- Godot engine, to open and run the project once it exists.
-- A modern browser for the web build.
+- Godot 4.7.2 stable, to open and run the project.
+- Python 3.10 or newer with `gdtoolkit`, for the checks.
+- A modern browser with WebGL 2 for the web build.
+
+## Getting started
+
+```bash
+# Open the project in the editor and press F5, or run it directly:
+godot --path . --editor
+godot --path .
+```
+
+The main menu offers **Start** (gameplay placeholder) and **Lighting Sandbox**
+(dynamic light, normal maps and shadows).
+
+## Development
+
+```bash
+# Formatting, linting, project import and unit tests:
+bash scripts/check.sh
+
+# Web export into dist/:
+bash scripts/export_web.sh
+```
+
+If `godot` is not on `PATH`, set `GODOT_BIN` to the executable. Make sure the
+Python scripts directory that contains `gdformat` and `gdlint` is on `PATH`. The
+architecture and conventions are documented in
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Releasing
 
 Releases are cut through the `Release` GitHub Action; tags are never created by
 hand. The version comes from the latest `vX.Y.Z` tag, and the first release is
-`v0.1.0`.
+`v0.1.0`. The web build is attached to the release and published to GitHub Pages.
 
 ```bash
 gh workflow run release.yml -f bump=minor -f summary="Initial release"

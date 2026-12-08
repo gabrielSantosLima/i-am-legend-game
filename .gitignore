@@ -8,3 +8,9 @@ dist/
 node_modules/
 .DS_Store
 *.log
+
+# Godot
+.godot/
+*.translation
+export_credentials.cfg
+*.tmp

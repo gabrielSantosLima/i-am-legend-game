@@ -42,6 +42,13 @@ jobs:
         with:
           ref: ${{ steps.release.outputs.tag }}
 
+      - name: Set up Godot
+        uses: ./.github/actions/setup-godot
+
+      - name: Build
+        run: |
+          bash scripts/export_web.sh
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

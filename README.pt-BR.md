@@ -20,20 +20,47 @@ sobrevivência e defesa de torres.
 
 ## Status
 
-Apenas a configuração do repositório. A configuração do harness, o pipeline de
-release e as habilidades dos agentes estão prontos; o código do jogo ainda não
-foi adicionado.
+Fundação do projeto. O projeto Godot, a arquitetura, o relógio dia/noite, o menu
+principal, a pausa, a sandbox de iluminação, os checks e o build web estão
+prontos; o gameplay ainda não foi implementado.
 
 ## Requisitos
 
-- Motor Godot, para abrir e executar o projeto quando ele existir.
-- Um navegador moderno para a versão web.
+- Godot 4.7.2 stable, para abrir e executar o projeto.
+- Python 3.10 ou mais recente com `gdtoolkit`, para os checks.
+- Um navegador moderno com WebGL 2 para a versão web.
+
+## Primeiros passos
+
+```bash
+# Abra o projeto no editor e pressione F5, ou execute diretamente:
+godot --path . --editor
+godot --path .
+```
+
+O menu principal oferece **Start** (gameplay provisório) e **Lighting Sandbox**
+(luz dinâmica, normal maps e sombras).
+
+## Desenvolvimento
+
+```bash
+# Formatação, lint, importação do projeto e testes de unidade:
+bash scripts/check.sh
+
+# Exportação web para dist/:
+bash scripts/export_web.sh
+```
+
+Se `godot` não estiver no `PATH`, defina `GODOT_BIN` com o caminho do executável.
+Garanta que o diretório de scripts do Python com `gdformat` e `gdlint` esteja no
+`PATH`. A arquitetura e as convenções estão em
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Releases
 
 Os releases são feitos pela GitHub Action `Release`; as tags nunca são criadas
 manualmente. A versão vem da tag `vX.Y.Z` mais recente, e o primeiro release é
-`v0.1.0`.
+`v0.1.0`. O build web é anexado ao release e publicado no GitHub Pages.
 
 ```bash
 gh workflow run release.yml -f bump=minor -f summary="Initial release"

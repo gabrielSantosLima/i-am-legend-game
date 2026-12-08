@@ -17,8 +17,10 @@
     "defaultBranch": "main"
   },
   "quality": {
-    "checks": [],
-    "ciDepth": "release-only",
+    "checks": [
+      "bash scripts/check.sh"
+    ],
+    "ciDepth": "full",
     "os": [
       "ubuntu-latest"
     ]
@@ -36,7 +38,7 @@
       "other",
       "known-issues"
     ],
-    "attachArtifacts": false
+    "attachArtifacts": true
   },
   "deploy": {
     "target": "github-pages",
@@ -68,6 +70,16 @@
     "dist/",
     "node_modules/",
     ".DS_Store",
-    "*.log"
-  ]
+    "*.log",
+    ".godot/",
+    "export_credentials.cfg",
+    "*.tmp"
+  ],
+  "build": {
+    "command": "bash scripts/export_web.sh",
+    "artifacts": [
+      "dist"
+    ],
+    "attachToRelease": true
+  }
 }
