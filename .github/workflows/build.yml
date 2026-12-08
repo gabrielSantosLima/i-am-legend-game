@@ -54,7 +54,7 @@ jobs:
           TAG: ${{ inputs.tag }}
         run: |
           set -euo pipefail
-          files=("dist")
+          files=("web-build.zip")
           existing=()
           for file in "${files[@]}"; do
             if [ -e "$file" ]; then existing+=("$file"); fi

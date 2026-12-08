@@ -5,6 +5,7 @@ NOTES.md
 .env
 .env.*
 dist/
+web-build.zip
 node_modules/
 .DS_Store
 *.log

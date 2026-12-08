@@ -14,4 +14,10 @@ mkdir -p "$OUTPUT_DIR"
 # Keep Godot from scanning the exported files on the next import.
 touch "$OUTPUT_DIR/.gdignore"
 
+# Package the web build for GitHub release assets.
+python - <<'PYZIP'
+import shutil
+shutil.make_archive("web-build", "zip", "dist")
+PYZIP
+
 echo "Web build exported to $OUTPUT_DIR"
