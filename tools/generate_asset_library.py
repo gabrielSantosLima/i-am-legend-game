@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from assetlib import characters, environment, extras, fx, lighting, props, ui  # noqa: E402
+from assetlib import environment, extras, fx, lighting, props, ui  # noqa: E402
 from assetlib.draw import ASSETS  # noqa: E402
 
 
@@ -39,9 +39,9 @@ def write_manifest() -> None:
 
 
 def main() -> None:
-    characters.generate()
     environment.generate()
     props.generate()
+    extras.generate()
     ui.generate_panels()
     ui.generate_keycaps()
     ui.generate_icons()

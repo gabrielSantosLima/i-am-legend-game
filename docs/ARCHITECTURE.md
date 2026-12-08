@@ -34,8 +34,7 @@ core/
   utils/
 features/
   boot/         entry scene
-  gameplay/     M0 placeholder scene, later the hub scene
-  player/       player scenes and states
+  tutorial/     M2 tutorial day: player, HUD, first night
   combat/       stake, damage, status effects
   house/        openings, fortification, generator
   daynight/     clock HUD, lighting controller

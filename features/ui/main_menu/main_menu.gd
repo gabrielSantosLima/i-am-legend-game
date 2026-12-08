@@ -1,7 +1,7 @@
 extends Control
 ## Main menu. The only place that decides between a new run and the sandbox.
 
-const GAMEPLAY_SCENE := "res://features/gameplay/gameplay.tscn"
+const GAMEPLAY_SCENE := "res://features/tutorial/tutorial.tscn"
 const SANDBOX_SCENE := "res://features/sandbox/lighting_sandbox.tscn"
 
 @onready var _version_label: Label = $Layout/VersionLabel

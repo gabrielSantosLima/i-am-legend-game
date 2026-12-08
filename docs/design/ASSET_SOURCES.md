@@ -30,6 +30,7 @@ ripped game or film assets. Every candidate goes to the pending table in
 | 128x128 zombies spritesheet | https://opengameart.org/content/128x128-2d-zombies-spritesheet | CC0 | Higher resolution than the project; would need redraw | Pending |
 | Kenney UI and particle packs | https://kenney.nl/assets | CC0 | Palette and outline normalization required | Pending |
 | VT323 font | https://github.com/googlefonts/vt323 | OFL 1.1 | Accepted as the body, HUD and title font | Accepted |
+| Pixel Moon male/female templates | https://pixel-moon-studio.itch.io/male-realistic-pixel-art-template-sprite-pack | Free commercial use, no resale as asset | Accepted as the human cast; enemies are cold recolors | Accepted |
 | Silkscreen font | https://github.com/googlefonts/silkscreen | OFL 1.1 | Superseded by VT323; removed from the project | Rejected |
 | City Scrollable Background (Quantiset) | https://opengameart.org/content/city-scrollable-background-pixel-art | CC0 | Accepted as three parallax layers, scaled and palette-normalized | Accepted |
 

@@ -7,17 +7,17 @@ enum Tier { NONE, WOOD, STONE, IRON }
 const MAX_TIER := Tier.IRON
 
 
-static func next(tier: Tier) -> Tier:
+static func next(tier: int) -> int:
 	if tier >= MAX_TIER:
 		return MAX_TIER
-	return (tier + 1) as Tier
+	return tier + 1
 
 
-static func can_upgrade(tier: Tier) -> bool:
+static func can_upgrade(tier: int) -> bool:
 	return tier < MAX_TIER
 
 
-static func cost(tier: Tier) -> Dictionary:
+static func cost(tier: int) -> Dictionary:
 	match tier:
 		Tier.WOOD:
 			return {"wood": 5}
@@ -28,7 +28,7 @@ static func cost(tier: Tier) -> Dictionary:
 	return {}
 
 
-static func hit_points(tier: Tier) -> float:
+static func hit_points(tier: int) -> float:
 	match tier:
 		Tier.WOOD:
 			return 60.0
@@ -39,7 +39,7 @@ static func hit_points(tier: Tier) -> float:
 	return 0.0
 
 
-static func display_name(tier: Tier) -> String:
+static func display_name(tier: int) -> String:
 	match tier:
 		Tier.NONE:
 			return "Unprotected"

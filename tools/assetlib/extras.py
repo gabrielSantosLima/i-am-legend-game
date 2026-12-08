@@ -6,7 +6,7 @@ import math
 
 from PIL import Image
 
-from .draw import ASSETS, C, border, contact_sheet, dither, ellipse, line, new, outline, poly, rect, save
+from .draw import ASSETS, C, border, dither, ellipse, line, new, outline, poly, rect, save
 
 
 def generate() -> list:
@@ -232,6 +232,39 @@ def generate() -> list:
         if name in ("loot_can", "torah", "lock", "batteries"):
             review.append((name, image))
 
+
+    def car_burnt(img):
+        poly(img, [(4, 12), (60, 12), (56, 23), (8, 23)], C["iron_shadow"])
+        poly(img, [(18, 4), (46, 4), (54, 12), (10, 12)], C["iron"])
+        poly(img, [(20, 6), (32, 6), (32, 12), (16, 12)], C["night_sky"])
+        poly(img, [(34, 6), (44, 6), (48, 12), (34, 12)], C["night_sky"])
+        rect(img, 6, 14, 58, 16, C["blood_shadow"])
+        rect(img, 12, 18, 22, 20, C["dark_wood"])
+        rect(img, 40, 18, 52, 20, C["dark_wood"])
+        ellipse(img, 10, 22, 22, 31, C["void"])
+        ellipse(img, 42, 22, 54, 31, C["void"])
+        ellipse(img, 13, 25, 19, 29, C["steel"])
+        ellipse(img, 45, 25, 51, 29, C["steel"])
+        line(img, [(4, 12), (60, 12)], C["steel"])
+        for x in (26, 35, 50):
+            rect(img, x, 13, x + 2, 14, C["brick"])
+
+    def bush_dead(img):
+        line(img, [(16, 16), (16, 8)], C["dark_wood"], width=2)
+        for x, y in ((16, 12), (8, 8), (24, 7), (4, 12), (28, 12)):
+            line(img, [(16, 12), (x, y)], C["dark_wood"], width=1)
+        for x, y in ((8, 8), (24, 7), (4, 12), (28, 12)):
+            rect(img, x - 1, y - 1, x + 1, y, C["wood_shadow"])
+
+    for name, width, height, painter in (
+        ("car_burnt", 64, 32, car_burnt),
+        ("bush_dead", 32, 16, bush_dead),
+    ):
+        image = new(width, height)
+        painter(image)
+        outline(image)
+        save(image, f"environment/street/{name}.png")
+
     settings = new(200, 160)
     rect(settings, 0, 0, 199, 159, C["deep_shadow"])
     border(settings, 0, 0, 199, 159, C["steel"], 1)
@@ -389,25 +422,5 @@ def generate() -> list:
             color = tuple(int(base[i] + (top[i] - base[i]) * t) for i in range(3)) + (255,)
             rect(ramps, column * 40 + 2, row * 20 + 2, column * 40 + 38, row * 20 + 18, color)
     save(ramps, "palette/ramps.png", with_normal=False)
-
-    board = contact_sheet(
-        [
-            ("player", Image.open(ASSETS / "characters/player/player_idle_00.png")),
-            ("vampire", Image.open(ASSETS / "characters/vampire/vampire_idle_00.png")),
-            ("ruth", Image.open(ASSETS / "characters/ruth/ruth_idle_00.png")),
-            ("dog", Image.open(ASSETS / "characters/dog/dog_idle_00.png")),
-            ("facade", Image.open(ASSETS / "environment/house/facade.png")),
-            ("window", Image.open(ASSETS / "environment/openings/window_wood.png")),
-            ("door", Image.open(ASSETS / "environment/openings/door_iron.png")),
-            ("generator", Image.open(ASSETS / "environment/props/generator.png")),
-            ("workbench", Image.open(ASSETS / "environment/props/workbench.png")),
-            ("sofa", Image.open(ASSETS / "environment/props/sofa.png")),
-            ("panel", Image.open(ASSETS / "ui/panels/panel.png")),
-            ("icon cross", Image.open(ASSETS / "ui/icons/icon_cross.png")),
-        ],
-        columns=4,
-        cell=110,
-    )
-    board.save(ASSETS / "source" / "reference_board.png")
 
     return review

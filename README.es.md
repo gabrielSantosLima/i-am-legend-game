@@ -20,9 +20,11 @@ de juegos de supervivencia y defensa de torres.
 
 ## Status
 
-Fundación del proyecto. El proyecto Godot, la arquitectura, el reloj día/noche,
-el menú principal, la pausa, el sandbox de iluminación, los checks y el build web
-están listos; el gameplay aún no se ha implementado.
+Prototipo jugable. El bucle de la casa ahora incluye fortificación por nivele
+un generador con combustible, combate con estaca, oleadas nocturnas,
+investigación con habilidades, dos aliados y un final guionizado. El mercado,
+la biblioteca y el pozo de cremación son distritos explorables de la calle.
+Los interiores aún necesitan pasadas dedicadas de diseño.
 
 ## Requisitos
 
@@ -38,8 +40,20 @@ godot --path . --editor
 godot --path .
 ```
 
-El menú principal ofrece **Start** (gameplay provisional) y **Lighting Sandbox**
+El menú principal ofrece **Start** (el día tutorial) y **Lighting Sandbox**
 (luz dinámica, normal maps y sombras).
+
+## Controles
+
+- A / D o flechas izquierda / derecha: moverse
+- Shift: correr
+- Espacio: saltar
+- E: recoger o interactuar
+- F (mantener): reparar o fortificar una abertura
+- Clic izquierdo: atacar con la estaca
+- 1 / 2 / 3: Cruz / Bomba de ajo / Vampiris
+- I: inventario
+- Esc: pausar
 
 ## Desarrollo
 

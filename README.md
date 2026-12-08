@@ -19,9 +19,10 @@ tower-defense games.
 
 ## Status
 
-Project foundation. The Godot project, architecture, day/night clock, main menu,
-pause flow, lighting sandbox, checks and web build are in place; gameplay is not
-implemented yet.
+Playable prototype. The house loop now includes fortification tiers, a fuel
+generator, stake combat, night waves, research with abilities, two allies and a
+scripted ending. The market, library and cremation pit are explorable street
+districts. Locations still need dedicated interior design passes.
 
 ## Requirements
 
@@ -37,8 +38,20 @@ godot --path . --editor
 godot --path .
 ```
 
-The main menu offers **Start** (gameplay placeholder) and **Lighting Sandbox**
+The main menu offers **Start** (the tutorial day) and **Lighting Sandbox**
 (dynamic light, normal maps and shadows).
+
+## Controls
+
+- A / D or left / right arrows: move
+- Shift: run
+- Space: jump
+- E: collect or interact
+- F (hold): repair or fortify an opening
+- Left click: attack with the stake
+- 1 / 2 / 3: Cross / Garlic bomb / Vampiris
+- I: inventory
+- Esc: pause
 
 ## Development
 
