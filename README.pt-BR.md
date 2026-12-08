@@ -53,8 +53,15 @@ bash scripts/export_web.sh
 
 Se `godot` não estiver no `PATH`, defina `GODOT_BIN` com o caminho do executável.
 Garanta que o diretório de scripts do Python com `gdformat` e `gdlint` esteja no
-`PATH`. A arquitetura e as convenções estão em
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+`PATH`.
+
+## Documentação
+
+- [Arquitetura](docs/ARCHITECTURE.md)
+- [Style bible de arte](docs/design/STYLE_BIBLE.md)
+- [Fontes de assets](docs/design/ASSET_SOURCES.md)
+- [Pipeline de arte](docs/design/ART_PIPELINE.md)
+- [Licenças de assets](docs/design/ASSET_LICENSES.md)
 
 ## Releases
 

@@ -1,0 +1,36 @@
+GIMP Palette
+Name: Legend 32
+Columns: 8
+#
+  7   8  12	void
+ 14  17  24	deep shadow
+ 21  26  36	shadow
+ 36  44  58	dark base
+ 43  58  82	night sky
+ 58  80 107	moonlit stone
+ 76 106 134	cool mid
+147 180 196	moon highlight
+198 219 227	cold specular
+ 42  28  20	dark wood
+ 61  42  28	wood shadow
+ 90  61  38	wood base
+122  85  51	wood light
+138  90  74	brick
+156 113  69	leather
+196 154  99	skin shadow
+217 107  43	fire core
+240 154  62	fire light
+255 196 107	fire highlight
+ 90  31  36	dried blood
+138  43  47	blood shadow
+192  67  63	fresh blood
+224 106  90	blood highlight
+ 85  97  58	olive
+ 60  91  58	foliage
+111 138  85	foliage light
+ 74  79  92	iron shadow
+109 116 128	iron
+154 161 173	steel
+201 206 214	steel highlight
+176 122  92	skin base
+239 201 163	skin light

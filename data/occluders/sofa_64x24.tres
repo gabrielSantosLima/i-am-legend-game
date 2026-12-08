@@ -1,0 +1,4 @@
+[gd_resource type="OccluderPolygon2D" format=3]
+
+[resource]
+polygon = PackedVector2Array(-32, -12, 32, -12, 32, 12, -32, 12)

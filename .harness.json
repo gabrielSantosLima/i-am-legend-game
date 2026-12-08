@@ -73,7 +73,10 @@
     "*.log",
     ".godot/",
     "export_credentials.cfg",
-    "*.tmp"
+    "*.tmp",
+    "__pycache__/",
+    "*.pyc",
+    "ASSET_TODO.md"
   ],
   "build": {
     "command": "bash scripts/export_web.sh",
