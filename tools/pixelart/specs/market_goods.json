@@ -1,0 +1,49 @@
+{
+  "name": "market_goods",
+  "size": [
+    32,
+    16
+  ],
+  "scale": 4,
+  "palette": {
+    ".": "transparent",
+    "#": "#07080c",
+    "w": "#5a3d26",
+    "W": "#7a5533",
+    "g": "#3c5b3a",
+    "G": "#6f8a55",
+    "o": "#d96b2b",
+    "O": "#f09a3e",
+    "r": "#8a2b2f",
+    "R": "#c0433f"
+  },
+  "frames": [
+    {
+      "name": "goods",
+      "pixels": [
+        "................................",
+        "................................",
+        "................................",
+        "....gGggg...oOooo...rRrrr.gGggg.",
+        "....ggGgg...ooOoo...rrRrr.ggGgg.",
+        "....ggggg...ooooo...rrrrr.ggggg.",
+        "....ggggg...ooooo...rrrrr.ggggg.",
+        ".wwwgggggwwwooooowwwrrrrrwggggg.",
+        ".wWWWWWWWWWWWWWWWWWWWWWWWWWWWWw.",
+        ".wWWWWWWWWWWWWWWWWWWWWWWWWWWWWw.",
+        ".wwwwwwwwwwwwwwwwwwwwwwwwwwwwww.",
+        ".wwwwwwwwwwwwwwwwwwwwwwwwwwwwww.",
+        ".wwwwwwwwwwwwwwwwwwwwwwwwwwwwww.",
+        ".wwwwwwwwwwwwwwwwwwwwwwwwwwwwww.",
+        ".wwwwwwwwwwwwwwwwwwwwwwwwwwwwww.",
+        "................................"
+      ],
+      "ops": [
+        {
+          "op": "outline",
+          "color": "#"
+        }
+      ]
+    }
+  ]
+}

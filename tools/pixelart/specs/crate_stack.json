@@ -1,0 +1,68 @@
+{
+  "name": "crate_stack",
+  "size": [
+    40,
+    40
+  ],
+  "scale": 4,
+  "palette": {
+    ".": "transparent",
+    "#": "#07080c",
+    "w": "#5a3d26",
+    "W": "#7a5533",
+    "d": "#3d2a1c"
+  },
+  "frames": [
+    {
+      "name": "stack",
+      "pixels": [
+        "........................................",
+        "..........wwwwwwwwwwwwwwwwww............",
+        "..........wWWWWWWWWWWWWWWWWw............",
+        "..........wWWWWWWWWWWWWWWWWw............",
+        "..........wwwwwwwwwwwwwwwwww............",
+        "..........wdwwwwwwwwwwwwwwdw............",
+        "..........wwwwwwwwwwwwwwwwww............",
+        "..........wwwwwwwwwwwwwwwwww............",
+        "..........wwwwwwwwwwwwwwwwww............",
+        "..........wdwwwwwwwwwwwwwwdw............",
+        "..........wwwwwwwwwwwwwwwwww............",
+        "..........wwwwwwwwwwwwwwwwww............",
+        "..........wwwwwwwwwwwwwwwwww............",
+        "..........wdwwwwwwwwwwwwwwdw............",
+        "..........wwwwwwwwwwwwwwwwww............",
+        "..........wwwwwwwwwwwwwwwwww............",
+        "..........wwwwwwwwwwwwwwwwww............",
+        "..........wddddddddddddddddw............",
+        ".wwwwwwwwwwddddddddddddddddwwwwwwwwwww..",
+        ".wWWWWWWWWWWWWWWWWw.wWWWWWWWWWWWWWWWWw..",
+        ".wWWWWWWWWWWWWWWWWw.wWWWWWWWWWWWWWWWWw..",
+        ".wwwwwwwwwwwwwwwwww.wwwwwwwwwwwwwwwwww..",
+        ".wdwwwwwwwwwwwwwwdw.wdwwwwwwwwwwwwwwdw..",
+        ".wwwwwwwwwwwwwwwwww.wwwwwwwwwwwwwwwwww..",
+        ".wwwwwwwwwwwwwwwwww.wwwwwwwwwwwwwwwwww..",
+        ".wwwwwwwwwwwwwwwwww.wwwwwwwwwwwwwwwwww..",
+        ".wdwwwwwwwwwwwwwwdw.wdwwwwwwwwwwwwwwdw..",
+        ".wwwwwwwwwwwwwwwwww.wwwwwwwwwwwwwwwwww..",
+        ".wwwwwwwwwwwwwwwwww.wwwwwwwwwwwwwwwwww..",
+        ".wwwwwwwwwwwwwwwwww.wwwwwwwwwwwwwwwwww..",
+        ".wdwwwwwwwwwwwwwwdw.wdwwwwwwwwwwwwwwdw..",
+        ".wwwwwwwwwwwwwwwwww.wwwwwwwwwwwwwwwwww..",
+        ".wwwwwwwwwwwwwwwwww.wwwwwwwwwwwwwwwwww..",
+        ".wwwwwwwwwwwwwwwwww.wwwwwwwwwwwwwwwwww..",
+        ".wddddddddddddddddw.wddddddddddddddddw..",
+        ".wddddddddddddddddw.wddddddddddddddddw..",
+        "........................................",
+        "........................................",
+        "........................................",
+        "........................................"
+      ],
+      "ops": [
+        {
+          "op": "outline",
+          "color": "#"
+        }
+      ]
+    }
+  ]
+}

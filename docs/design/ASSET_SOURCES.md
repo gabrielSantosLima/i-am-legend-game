@@ -30,7 +30,9 @@ ripped game or film assets. Every candidate goes to the pending table in
 | 128x128 zombies spritesheet | https://opengameart.org/content/128x128-2d-zombies-spritesheet | CC0 | Higher resolution than the project; would need redraw | Pending |
 | Kenney UI and particle packs | https://kenney.nl/assets | CC0 | Palette and outline normalization required | Pending |
 | VT323 font | https://github.com/googlefonts/vt323 | OFL 1.1 | Accepted as the body, HUD and title font | Accepted |
-| Pixel Moon male/female templates | https://pixel-moon-studio.itch.io/male-realistic-pixel-art-template-sprite-pack | Free commercial use, no resale as asset | Accepted as the human cast; enemies are cold recolors | Accepted |
+| Milita Warrior 36x36 | https://opengameart.org/content/milita-warrior-36x36 | CC0 | Reads as an armoured knight, not a modern survivor | Evaluated, not shipped |
+| Animated pixel zombie characters | https://opengameart.org/content/animated-pixel-zombie-characters | CC BY 3.0 | Complete side-view clips; accepted as the first vampire pass | Evaluated, not shipped |
+| Pixel Moon male/female templates | https://pixel-moon-studio.itch.io/male-realistic-pixel-art-template-sprite-pack | Free commercial use, no resale as asset | Downscaled 3D renders, not readable pixel art at 32 px | Rejected |
 | Silkscreen font | https://github.com/googlefonts/silkscreen | OFL 1.1 | Superseded by VT323; removed from the project | Rejected |
 | City Scrollable Background (Quantiset) | https://opengameart.org/content/city-scrollable-background-pixel-art | CC0 | Accepted as three parallax layers, scaled and palette-normalized | Accepted |
 

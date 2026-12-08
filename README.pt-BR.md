@@ -22,10 +22,10 @@ sobrevivência e defesa de torres.
 
 Protótipo jogável de campanha. O loop da casa inclui fortificação em níveis,
 gerador com combustível, combate com estaca, ondas noturnas, pesquisa com
-habilidades, dois aliados e um final roteirizado. Mercado, biblioteca e poço de
-cremação são locais exploráveis separados, montados com objetos, e a run salva
-automaticamente para continuar pelo menu. A arte dos interiores ainda ganha com
-passes dedicados de design.
+habilidades e dois aliados. O mundo é dividido em regiões conectadas: a casa
+fortificada e sua rua, depois o mercado, depois a biblioteca e por fim o monte
+que sobe até a cratera onde a história termina. Cada região é montada com
+objetos e a run salva automaticamente para continuar pelo menu.
 
 ## Requisitos
 
@@ -43,6 +43,20 @@ godot --path .
 
 O menu principal oferece **Start** (o dia tutorial) e **Lighting Sandbox**
 (luz dinâmica, normal maps e sombras).
+
+## Regiões
+
+1. **Casa e rua** - fortifique as aberturas, colete madeira e sobreviva à noite.
+2. **Mercado** - suprimentos e combustível.
+3. **Biblioteca** - os registros, abertos pela pesquisa da chave.
+4. **O monte** - suba os terraços até a cratera onde a run termina.
+
+Vá até a borda direita de uma região e aperte **E** para seguir para a próxima.
+
+## Créditos
+
+Fundo da cidade: Quantiset (CC0). Fonte: VT323 (OFL 1.1). Personagens e o
+restante da arte são trabalho original do projeto.
 
 ## Controles
 

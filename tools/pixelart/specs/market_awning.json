@@ -1,0 +1,49 @@
+{
+  "name": "market_awning",
+  "size": [
+    64,
+    20
+  ],
+  "scale": 4,
+  "palette": {
+    ".": "transparent",
+    "#": "#07080c",
+    "r": "#8a2b2f",
+    "R": "#c0433f",
+    "c": "#c6dbe3",
+    "w": "#5a3d26"
+  },
+  "frames": [
+    {
+      "name": "awning",
+      "pixels": [
+        "..wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww..",
+        "....RRRRRRRcccccccRRRRRRRcccccccRRRRRRRcccccccRRRRRRRccccccc....",
+        "....RRRRRRRcccccccRRRRRRRcccccccRRRRRRRcccccccRRRRRRRccccccc....",
+        "....RRRRRRRcccccccRRRRRRRcccccccRRRRRRRcccccccRRRRRRRccccccc....",
+        "....RRRRRRRcccccccRRRRRRRcccccccRRRRRRRcccccccRRRRRRRccccccc....",
+        "....RRRRRRRcccccccRRRRRRRcccccccRRRRRRRcccccccRRRRRRRccccccc....",
+        "....RRRRRRRcccccccRRRRRRRcccccccRRRRRRRcccccccRRRRRRRccccccc....",
+        "....RRRRRRRcccccccRRRRRRRcccccccRRRRRRRcccccccRRRRRRRccccccc....",
+        "....RRRRRRRcccccccRRRRRRRcccccccRRRRRRRcccccccRRRRRRRccccccc....",
+        "..rrrrrrrRRcccccccRRRRRRRcccccccRRRRRRRcccccccRRRRRRRcccrrrrrr..",
+        ".........rrrrrrrrcRRRRRRRcccccccRRRRRRRcccccccRRrrrrrrrr........",
+        ".................rrrrrrrrcccccccRRRRRRRcrrrrrrrr................",
+        "......ww.................rrrrrwwrrrrrrrr................ww......",
+        "......ww......................ww........................ww......",
+        "......ww......................ww........................ww......",
+        "......ww......................ww........................ww......",
+        "......ww......................ww........................ww......",
+        "......ww......................ww........................ww......",
+        "......ww......................ww........................ww......",
+        "......ww......................ww........................ww......"
+      ],
+      "ops": [
+        {
+          "op": "outline",
+          "color": "#"
+        }
+      ]
+    }
+  ]
+}

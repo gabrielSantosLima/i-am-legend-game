@@ -1,90 +1,321 @@
 extends Node2D
-## Lightweight explorable location: market, library or cremation pit.
+## Explorable region: market, library or the hill that leads to the crater.
 
 const PICKUP_SCRIPT := preload("res://features/tutorial/wood_pickup.gd")
-const RETURN_SCRIPT := preload("res://features/world/explore/return_door.gd")
+const DOOR_SCRIPT := preload("res://features/world/explore/return_door.gd")
+const GROUND_Y := 300.0
+
+const REGIONS := {
+	"market":
+	{
+		"width": 1280.0,
+		"height": 360.0,
+		"title": "Market",
+		"objective": "Search the market for supplies.",
+		"back": "res://features/tutorial/tutorial.tscn",
+		"next": "res://features/world/explore/library.tscn",
+		"next_prompt": "E  Follow the road to the library",
+	},
+	"library":
+	{
+		"width": 960.0,
+		"height": 360.0,
+		"title": "Library",
+		"objective": "Find the records about the outbreak.",
+		"back": "res://features/world/explore/market.tscn",
+		"next": "res://features/world/explore/hill.tscn",
+		"next_prompt": "E  Climb the hill",
+	},
+	"hill":
+	{
+		"width": 1840.0,
+		"height": 720.0,
+		"title": "The Hill",
+		"objective": "Climb to the crater.",
+		"back": "res://features/world/explore/library.tscn",
+		"next": "",
+		"next_prompt": "",
+	},
+}
 
 @export var kind := "market"
 
+var _region: Dictionary
+
 
 func _ready() -> void:
+	_region = REGIONS.get(kind, REGIONS["market"])
 	_build_background()
 	_build_props()
 	_build_pickups()
-	_build_return()
-	var player: CharacterBody2D = $Player
-	player.position = Vector2(120, 300)
-	player.get_node("Camera2D").limit_left = 0
-	player.get_node("Camera2D").limit_top = 0
-	player.get_node("Camera2D").limit_right = 640
-	player.get_node("Camera2D").limit_bottom = 360
+	_build_exits()
+	_build_bounds()
+	_place_player()
+	_show_title()
 	Events.phase_changed.connect(_on_phase_changed)
 	_on_phase_changed(int(GameClock.cycle.phase()))
 
 
+func world_width() -> float:
+	return float(_region["width"])
+
+
+func world_height() -> float:
+	return float(_region["height"])
+
+
+func _place_player() -> void:
+	var player: CharacterBody2D = $Player
+	var from_right: bool = GameState.get_flag("region_entry", "left") == "right"
+	var spawn_x := world_width() - 140.0 if from_right else 140.0
+	if kind == "hill":
+		player.position = Vector2(spawn_x, _ground_at(spawn_x) - 4.0)
+	else:
+		player.position = Vector2(spawn_x, GROUND_Y - 4.0)
+	GameState.set_flag("region_entry", "left")
+	var camera: Camera2D = player.get_node("Camera2D")
+	camera.limit_left = 0
+	camera.limit_top = 0
+	camera.limit_right = int(world_width())
+	camera.limit_bottom = int(world_height())
+
+
 func _on_phase_changed(phase: int) -> void:
 	var night := phase == DayCycle.Phase.NIGHT
-	var target := Color(0.38, 0.42, 0.56) if night else Color.WHITE
+	var target := Color(0.34, 0.38, 0.52) if night else Color(1.12, 1.1, 1.05)
 	var tween := create_tween()
 	tween.tween_property($CanvasModulate, "color", target, 1.5)
 
 
+func _show_title() -> void:
+	Events.objective_changed.emit(String(_region["objective"]))
+	var layer := CanvasLayer.new()
+	layer.layer = 8
+	add_child(layer)
+	var label := Label.new()
+	label.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	label.position = Vector2(16, 60)
+	label.add_theme_font_size_override("font_size", 18)
+	label.add_theme_color_override("font_color", Color("efc9a3"))
+	label.text = String(_region["title"])
+	layer.add_child(label)
+	var tween := create_tween()
+	tween.tween_interval(2.5)
+	tween.tween_property(label, "modulate:a", 0.0, 1.5)
+
+
 func _build_background() -> void:
-	if kind == "pit":
-		_add_sprite("res://assets/environment/scenes/forest_day.png", Vector2.ZERO, -20)
-		_add_tile("res://assets/environment/tiles/tile_pit_ground_01.png", Rect2(0, 300, 640, 60))
+	if kind == "market":
+		_add_tile(
+			"res://assets/environment/tiles/tile_market_wall_01.png",
+			Rect2(0, 40, world_width(), 260)
+		)
+		_add_tile(
+			"res://assets/environment/tiles/tile_market_floor_01.png",
+			Rect2(0, 300, world_width(), 60)
+		)
+		_add_tile(
+			"res://assets/environment/tiles/tile_house_ceiling_01.png",
+			Rect2(0, 0, world_width(), 40)
+		)
+		for x in range(0, int(world_width()), 96):
+			_add_sprite("res://assets/environment/street/sign.png", Vector2(x + 40, 44), -14)
+	elif kind == "library":
+		_add_tile(
+			"res://assets/environment/tiles/tile_library_wall_01.png",
+			Rect2(0, 40, world_width(), 260)
+		)
+		_add_tile(
+			"res://assets/environment/tiles/tile_library_floor_01.png",
+			Rect2(0, 300, world_width(), 60)
+		)
+		_add_tile(
+			"res://assets/environment/tiles/tile_house_ceiling_01.png",
+			Rect2(0, 0, world_width(), 40)
+		)
+		_add_sprite("res://assets/environment/openings/window_wood.png", Vector2(520, 110), -12)
 	else:
-		var wall := "tile_market_wall_01" if kind == "market" else "tile_library_wall_01"
-		var floor_name := "tile_market_floor_01" if kind == "market" else "tile_library_floor_01"
-		_add_tile("res://assets/environment/tiles/%s.png" % wall, Rect2(0, 60, 640, 240))
-		_add_tile("res://assets/environment/tiles/%s.png" % floor_name, Rect2(0, 300, 640, 60))
-		_add_sprite("res://assets/environment/tiles/tile_house_ceiling_01.png", Vector2.ZERO, -20)
-	_add_collision(Rect2(0, 300, 640, 60))
-	_add_collision(Rect2(-20, 0, 20, 360))
-	_add_collision(Rect2(640, 0, 20, 360))
+		_add_tile(
+			"res://assets/environment/street/sky_day.png",
+			Rect2(0, 0, world_width(), world_height()),
+			-30
+		)
+		_add_tile(
+			"res://assets/environment/street/treeline.png", Rect2(0, 250, world_width(), 180), -22
+		)
 
 
 func _build_props() -> void:
 	if kind == "market":
-		for x in [220.0, 330.0, 440.0]:
-			_add_sprite("res://assets/environment/props/market_shelf.png", Vector2(x, 252), -5)
-		_add_sprite("res://assets/environment/props/market_counter.png", Vector2(180, 276), -5)
-		_add_sprite("res://assets/environment/props/register.png", Vector2(200, 260), -5)
-		_add_sprite("res://assets/environment/props/cart.png", Vector2(520, 276), -5)
-		_add_sprite("res://assets/environment/props/crate.png", Vector2(560, 268), -5)
+		for x in [220.0, 330.0, 440.0, 820.0, 930.0, 1040.0]:
+			_add_prop("res://assets/environment/props/market_shelf.png", x, GROUND_Y, -5, 1.5)
+		for x in [280.0, 880.0, 1060.0]:
+			_add_prop("res://assets/environment/props/market_awning.png", x, GROUND_Y - 76, -6, 1.5)
+			_add_prop("res://assets/environment/props/market_sign.png", x + 24, GROUND_Y - 100, -6)
+		_add_prop("res://assets/environment/props/market_counter.png", 140, GROUND_Y, -5, 1.5)
+		_add_prop("res://assets/environment/props/market_goods.png", 196, GROUND_Y - 24, -4)
+		_add_prop("res://assets/environment/props/register.png", 210, GROUND_Y - 24, -4)
+		_add_prop("res://assets/environment/props/cart.png", 560, GROUND_Y, -5, 1.5)
+		_add_prop("res://assets/environment/props/crate_stack.png", 660, GROUND_Y, -5, 1.5)
+		_add_prop("res://assets/environment/props/crate_stack.png", 1160, GROUND_Y, -5, 1.5)
+		_add_prop("res://assets/environment/props/market_sign.png", 760, 120, -4)
+		_add_light(Vector2(400, 180), Color(1.0, 0.78, 0.5), 2.2, 0.8)
+		_add_light(Vector2(1000, 180), Color(1.0, 0.78, 0.5), 2.2, 0.8)
 	elif kind == "library":
-		for x in [120.0, 220.0, 320.0, 420.0]:
-			_add_sprite("res://assets/environment/props/bookshelf.png", Vector2(x, 252), -5)
-		_add_sprite("res://assets/environment/props/ladder.png", Vector2(500, 236), -5)
-		_add_sprite("res://assets/environment/props/library_table.png", Vector2(300, 276), -5)
-		_add_sprite("res://assets/environment/props/catalog.png", Vector2(380, 268), -5)
-		_add_sprite("res://assets/environment/props/newspaper.png", Vector2(250, 284), -5)
+		for x in [120.0, 200.0, 280.0, 360.0, 700.0, 780.0]:
+			_add_prop("res://assets/environment/props/bookshelf.png", x, GROUND_Y, -5, 2.0)
+		_add_prop("res://assets/environment/props/poster.png", 520, 150, -6)
+		_add_prop("res://assets/environment/props/clock.png", 600, 140, -6)
+		_add_prop("res://assets/environment/props/catalog.png", 860, GROUND_Y, -5)
+		_add_prop("res://assets/environment/props/library_table.png", 480, GROUND_Y, -5, 1.5)
+		_add_prop("res://assets/environment/props/catalog.png", 400, GROUND_Y - 2, -5)
+		_add_prop("res://assets/environment/props/newspaper.png", 260, GROUND_Y - 8, -5)
+		_add_prop("res://assets/environment/props/ladder.png", 600, GROUND_Y, -5, 2.0)
+		_add_light(Vector2(300, 160), Color(1.0, 0.8, 0.55), 2.4, 0.9)
 	else:
-		_add_sprite("res://assets/environment/props/ash_mound.png", Vector2(120, 284), -6)
-		_add_sprite("res://assets/environment/props/ash_mound.png", Vector2(420, 284), -6)
-		_add_sprite("res://assets/environment/props/bones.png", Vector2(300, 292), -6)
-		_add_sprite("res://assets/environment/props/crane.png", Vector2(500, 236), -6)
+		_build_hill()
+
+
+func _build_hill() -> void:
+	var steps := [
+		Vector2(0, 680),
+		Vector2(340, 640),
+		Vector2(680, 600),
+		Vector2(1020, 560),
+		Vector2(1360, 520),
+		Vector2(1700, 480),
+	]
+	for index in range(steps.size()):
+		var start: Vector2 = steps[index]
+		var end_x: float = steps[index + 1].x if index + 1 < steps.size() else 1800.0
+		var tile := Rect2(start.x, start.y, end_x - start.x + 40, world_height() - start.y)
+		_add_tile("res://assets/environment/tiles/tile_pit_ground_01.png", tile)
+		_add_collision(tile)
+		for x in range(int(start.x) + 60, int(end_x), 120):
+			_add_prop("res://assets/environment/props/bones.png", x, start.y + 6.0, -7)
+	var rim := Rect2(1800, 440, world_width() - 1800, world_height() - 440)
+	_add_tile("res://assets/environment/tiles/tile_pit_ground_01.png", rim)
+	_add_collision(rim)
+	var lip := ColorRect.new()
+	lip.position = Vector2(1800, 436)
+	lip.size = Vector2(world_width() - 1800, 4)
+	lip.color = Color("9aa1ad")
+	lip.z_index = -4
+	add_child(lip)
+	for x in [1600.0, 1700.0]:
+		_add_prop("res://assets/environment/props/bones.png", x + 40, 440, -7)
+	for x in [260.0, 760.0, 1180.0]:
+		_add_prop("res://assets/environment/street/dead_tree.png", x, _ground_at(x), -8, 2.0)
+	_build_crater_trigger()
+
+
+func _build_crater_trigger() -> void:
+	var area := Area2D.new()
+	area.collision_layer = 0
+	area.collision_mask = 2
+	var shape := CollisionShape2D.new()
+	var rectangle := RectangleShape2D.new()
+	rectangle.size = Vector2(40, 260)
+	shape.shape = rectangle
+	shape.position = Vector2(1820, 320)
+	area.add_child(shape)
+	area.body_entered.connect(_on_crater_reached)
+	add_child(area)
+
+
+func _on_crater_reached(_body: Node2D) -> void:
+	GameClock.stop()
+	var layer := CanvasLayer.new()
+	layer.layer = 20
+	add_child(layer)
+	var black := ColorRect.new()
+	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	black.color = Color(0.02, 0.02, 0.03, 1.0)
+	black.modulate.a = 0.0
+	layer.add_child(black)
+	var label := Label.new()
+	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 18)
+	label.modulate.a = 0.0
+	label.add_theme_color_override("font_color", Color("efc9a3"))
+	label.text = (
+		"The crater is full of the dead."
+		+ String.chr(10)
+		+ "They were here before the plague."
+		+ String.chr(10)
+		+ "Something answers from the dark."
+	)
+	layer.add_child(label)
+	var tween := create_tween()
+	tween.tween_property(black, "modulate:a", 1.0, 2.0)
+	tween.tween_property(label, "modulate:a", 1.0, 1.0)
+	await get_tree().create_timer(6.0).timeout
+	Router.goto("res://features/ending/ending.tscn")
+
+
+func _ground_at(x: float) -> float:
+	if kind != "hill":
+		return GROUND_Y
+	var floor := 680.0
+	for step in [340.0, 680.0, 1020.0, 1360.0, 1700.0, 1800.0]:
+		if x >= step:
+			floor -= 40.0
+	return floor
 
 
 func _build_pickups() -> void:
 	if kind == "market":
-		_create_pickup(Vector2(260, 300), "wood", 4, "res://assets/environment/props/wood_pile.png")
-		_create_pickup(Vector2(380, 300), "fuel", 2, "res://assets/environment/props/fuel_can.png")
-		_create_pickup(Vector2(520, 300), "stone", 4, "res://assets/ui/icons/icon_stone.png")
+		_create_pickup(
+			Vector2(300, GROUND_Y), "wood", 4, "res://assets/environment/props/wood_pile.png"
+		)
+		_create_pickup(
+			Vector2(470, GROUND_Y), "fuel", 2, "res://assets/environment/props/fuel_can.png"
+		)
+		_create_pickup(Vector2(700, GROUND_Y), "stone", 4, "res://assets/ui/icons/icon_stone.png")
+		_create_pickup(Vector2(1120, GROUND_Y), "iron", 3, "res://assets/ui/icons/icon_iron.png")
 	elif kind == "library":
-		_create_pickup(Vector2(250, 300), "book", 1, "res://assets/ui/icons/icon_book.png")
-		_create_pickup(Vector2(350, 300), "book", 1, "res://assets/ui/icons/icon_book.png")
-	else:
-		_create_pickup(Vector2(200, 300), "stone", 5, "res://assets/ui/icons/icon_stone.png")
-		_create_pickup(Vector2(340, 300), "iron", 5, "res://assets/ui/icons/icon_iron.png")
-		_create_pickup(Vector2(470, 300), "fuel", 2, "res://assets/environment/props/fuel_can.png")
+		_create_pickup(Vector2(250, GROUND_Y), "book", 1, "res://assets/ui/icons/icon_book.png")
+		_create_pickup(Vector2(430, GROUND_Y), "book", 1, "res://assets/ui/icons/icon_book.png")
+		_create_pickup(
+			Vector2(760, GROUND_Y), "fuel", 1, "res://assets/environment/props/fuel_can.png"
+		)
 
 
-func _build_return() -> void:
+func _build_exits() -> void:
+	_add_door(
+		Vector2(40, _exit_ground(40)), "E  Go back", "res://features/tutorial/tutorial.tscn", true
+	)
+	var next := String(_region["next"])
+	if next != "":
+		var x := world_width() - 48.0
+		_add_door(Vector2(x, _exit_ground(x)), String(_region["next_prompt"]), next)
+
+
+func _exit_ground(x: float) -> float:
+	if kind == "hill":
+		return _ground_at(x)
+	return GROUND_Y
+
+
+func _add_door(position: Vector2, prompt: String, target: String, back: bool = false) -> void:
 	var door := Area2D.new()
-	door.set_script(RETURN_SCRIPT)
-	door.position = Vector2(40, 300)
+	door.set_script(DOOR_SCRIPT)
+	door.position = position
+	door.prompt = prompt
+	door.target_scene = target
+	door.set_meta("back", back)
 	add_child(door)
+
+
+func _build_bounds() -> void:
+	_add_collision(Rect2(-20, 0, 20, world_height()))
+	_add_collision(Rect2(world_width(), 0, 20, world_height()))
+	if kind != "hill":
+		_add_collision(Rect2(0, GROUND_Y, world_width(), 60))
+	_add_occluder(Rect2(-20, 0, 20, world_height()))
+	_add_occluder(Rect2(world_width(), 0, 20, world_height()))
 
 
 func _create_pickup(
@@ -99,16 +330,32 @@ func _create_pickup(
 	add_child(pickup)
 
 
-func _add_sprite(path: String, position: Vector2, z: int = 0) -> void:
+func _add_prop(path: String, x: float, base_y: float, z: int = 0, factor: float = 1.0) -> Sprite2D:
+	var sprite := _add_sprite(path, Vector2.ZERO, z)
+	sprite.scale = Vector2(factor, factor)
+	sprite.position = Vector2(x, base_y - sprite.texture.get_height() * factor)
+	return sprite
+
+
+func _add_sprite(path: String, position: Vector2, z: int = 0) -> Sprite2D:
 	var sprite := Sprite2D.new()
-	sprite.texture = load(path)
+	var texture: Texture2D = load(path)
+	var normal_path := path.replace(".png", "_n.png")
+	if ResourceLoader.exists(normal_path):
+		var canvas := CanvasTexture.new()
+		canvas.diffuse_texture = texture
+		canvas.normal_texture = load(normal_path)
+		sprite.texture = canvas
+	else:
+		sprite.texture = texture
 	sprite.centered = false
 	sprite.position = position
 	sprite.z_index = z
 	add_child(sprite)
+	return sprite
 
 
-func _add_tile(path: String, rect: Rect2) -> void:
+func _add_tile(path: String, rect: Rect2, z: int = -10) -> void:
 	var sprite := Sprite2D.new()
 	sprite.texture = load(path)
 	sprite.centered = false
@@ -116,7 +363,7 @@ func _add_tile(path: String, rect: Rect2) -> void:
 	sprite.region_rect = Rect2(0, 0, rect.size.x, rect.size.y)
 	sprite.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	sprite.position = rect.position
-	sprite.z_index = -10
+	sprite.z_index = z
 	add_child(sprite)
 
 
@@ -131,3 +378,30 @@ func _add_collision(rect: Rect2) -> void:
 	shape.shape = rectangle
 	body.add_child(shape)
 	add_child(body)
+
+
+func _add_occluder(rect: Rect2) -> void:
+	var occluder := LightOccluder2D.new()
+	var polygon := OccluderPolygon2D.new()
+	polygon.polygon = PackedVector2Array(
+		[
+			Vector2(0, 0),
+			Vector2(rect.size.x, 0),
+			Vector2(rect.size.x, rect.size.y),
+			Vector2(0, rect.size.y),
+		]
+	)
+	occluder.occluder = polygon
+	occluder.position = rect.position
+	add_child(occluder)
+
+
+func _add_light(position: Vector2, color: Color, texture_scale: float, energy: float) -> void:
+	var light := PointLight2D.new()
+	light.texture = load("res://assets/lighting/light_radial_soft.png")
+	light.position = position
+	light.color = color
+	light.texture_scale = texture_scale
+	light.energy = energy
+	light.height = 60.0
+	add_child(light)

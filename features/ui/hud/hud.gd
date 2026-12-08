@@ -90,6 +90,19 @@ func _build() -> void:
 	vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(vignette)
 
+	var bottom_bar := ColorRect.new()
+	bottom_bar.position = Vector2(0, 302)
+	bottom_bar.size = Vector2(640, 58)
+	bottom_bar.color = Color(0.03, 0.035, 0.05, 0.92)
+	bottom_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(bottom_bar)
+	var bar_edge := ColorRect.new()
+	bar_edge.position = Vector2(0, 302)
+	bar_edge.size = Vector2(640, 1)
+	bar_edge.color = Color(0.29, 0.31, 0.36, 0.9)
+	bar_edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(bar_edge)
+
 	var clock := Control.new()
 	clock.set_script(load("res://features/ui/hud/day_clock.gd"))
 	clock.position = Vector2(532, 4)
@@ -102,7 +115,7 @@ func _build() -> void:
 	)
 
 	_phase_label = _label(
-		"Day", Vector2(20, 12), Vector2(120, 24), 16, DIM, HORIZONTAL_ALIGNMENT_LEFT
+		"Day phase", Vector2(20, 12), Vector2(120, 24), 16, DIM, HORIZONTAL_ALIGNMENT_LEFT
 	)
 
 	var objective_bg := ColorRect.new()
@@ -135,7 +148,7 @@ func _build() -> void:
 		"0", Vector2(112, 323), Vector2(32, 20), 16, TEXT, HORIZONTAL_ALIGNMENT_LEFT
 	)
 	_power_label = _label(
-		"Power: off", Vector2(92, 306), Vector2(100, 14), 11, DIM, HORIZONTAL_ALIGNMENT_LEFT
+		"Power: off", Vector2(18, 306), Vector2(120, 14), 11, DIM, HORIZONTAL_ALIGNMENT_LEFT
 	)
 
 	var health_frame := TextureRect.new()
@@ -163,25 +176,25 @@ func _build() -> void:
 		slot.add_child(icon)
 		_quick_icons.append(icon)
 		var count := _label(
-			"0", Vector2(2, 18), Vector2(26, 10), 9, DIM, HORIZONTAL_ALIGNMENT_RIGHT
+			"0", Vector2(2, 18), Vector2(26, 10), 10, TEXT, HORIZONTAL_ALIGNMENT_RIGHT
 		)
 		count.reparent(slot)
 		count.position = Vector2(2, 18)
 		_quick_counts.append(count)
 
 	_prompt_panel = ColorRect.new()
-	_prompt_panel.position = Vector2(190, 292)
+	_prompt_panel.position = Vector2(190, 44)
 	_prompt_panel.size = Vector2(260, 22)
 	_prompt_panel.color = Color(0.03, 0.035, 0.05, 0.9)
 	_prompt_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_prompt_panel)
 	_prompt_label = _label(
-		"", Vector2(194, 295), Vector2(252, 18), 14, TEXT, HORIZONTAL_ALIGNMENT_CENTER
+		"", Vector2(194, 47), Vector2(252, 18), 14, TEXT, HORIZONTAL_ALIGNMENT_CENTER
 	)
 	_prompt_panel.visible = false
 
 	_repair_panel = ColorRect.new()
-	_repair_panel.position = Vector2(220, 270)
+	_repair_panel.position = Vector2(220, 68)
 	_repair_panel.size = Vector2(200, 14)
 	_repair_panel.color = Color(0.03, 0.035, 0.05, 0.92)
 	_repair_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -195,7 +208,7 @@ func _build() -> void:
 	_repair_panel.visible = false
 
 	_research_panel = ColorRect.new()
-	_research_panel.position = Vector2(220, 252)
+	_research_panel.position = Vector2(220, 84)
 	_research_panel.size = Vector2(200, 12)
 	_research_panel.color = Color(0.03, 0.035, 0.05, 0.92)
 	_research_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -227,7 +240,7 @@ func _build() -> void:
 		Vector2(96, 344),
 		Vector2(524, 14),
 		10,
-		Color("4a4f5c"),
+		Color("93b4c4"),
 		HORIZONTAL_ALIGNMENT_RIGHT
 	)
 
@@ -441,7 +454,7 @@ func _on_clock_ticked(_minute: int) -> void:
 
 func _on_phase_changed(phase: int) -> void:
 	var night := phase == DayCycle.Phase.NIGHT
-	_phase_label.text = "Night" if night else "Day"
+	_phase_label.text = "Night" if night else "Day phase"
 	_phase_label.add_theme_color_override(
 		"font_color", Color("93b4c4") if night else Color("efc9a3")
 	)

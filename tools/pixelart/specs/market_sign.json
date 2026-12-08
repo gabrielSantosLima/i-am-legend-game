@@ -1,0 +1,54 @@
+{
+  "name": "market_sign",
+  "size": [
+    32,
+    24
+  ],
+  "scale": 4,
+  "palette": {
+    ".": "transparent",
+    "#": "#07080c",
+    "w": "#5a3d26",
+    "W": "#7a5533",
+    "p": "#93b4c4",
+    "P": "#c6dbe3",
+    "b": "#242c3a"
+  },
+  "frames": [
+    {
+      "name": "sign",
+      "pixels": [
+        "..............wwww..............",
+        "..............wwww..............",
+        "..............wwww..............",
+        "..wwwwwwwwwwwwwwwwwwwwwwwwwwww..",
+        "..wWWWWWWWWWWWWWWWWWWWWWWWWWWw..",
+        "..wWWWWWWWWWWWWWWWWWWWWWWWWWWw..",
+        "..wWWbbbbbbbbbbbbbbbbbbbbbbWWw..",
+        "..wWWbbbbbbbbbbbbbbbbbbbbbbWWw..",
+        "..wWWbbppppppppppppppppppbbWWw..",
+        "..wWWbbppppppppppppppppppbbWWw..",
+        "..wWWbbbbbbbbbbbbbbbbbbbbbbWWw..",
+        "..wWWbbppppppppppppbbbbbbbbWWw..",
+        "..wWWbbppppppppppppbbbbbbbbWWw..",
+        "..wWWbbbbbbbbbbbbbbbbbbbbbbWWw..",
+        "..wWWbbpppppppppppppppbbbbbWWw..",
+        "..wWWbbpppppppppppppppbbbbbWWw..",
+        "..wWWbbbbbbbbbbbbbbbbbbbbbbWWw..",
+        "..wWWbbbbbbbbbbbbbbbbbbbbbbWWw..",
+        "..wWWWWWWWWWWWWWWWWWWWWWWWWWWw..",
+        "..wWWWWWWWWWWWWWWWWWWWWWWWWWWw..",
+        "..wwwwwwwwwwwwwwwwwwwwwwwwwwww..",
+        "................................",
+        "................................",
+        "................................"
+      ],
+      "ops": [
+        {
+          "op": "outline",
+          "color": "#"
+        }
+      ]
+    }
+  ]
+}

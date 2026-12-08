@@ -22,10 +22,11 @@ de juegos de supervivencia y defensa de torres.
 
 Prototipo jugable de campaña. El bucle de la casa incluye fortificación por
 niveles, un generador con combustible, combate con estaca, oleadas nocturnas,
-investigación con habilidades, dos aliados y un final guionizado. El mercado,
-la biblioteca y el pozo de cremación son localizaciones explorables separadas,
-construidas con objetos, y la partida se guarda automáticamente para continuar
-desde el menú. El arte de interiores aún se beneficia de pasadas de diseño.
+investigación con habilidades y dos aliados. El mundo se divide en regiones
+conectadas: la casa fortificada y su calle, luego el mercado, luego la
+biblioteca y por último el monte que sube hasta el cráter donde termina la
+historia. Cada región está montada con objetos y la partida se guarda
+automáticamente para continuar desde el menú.
 
 ## Requisitos
 
@@ -43,6 +44,20 @@ godot --path .
 
 El menú principal ofrece **Start** (el día tutorial) y **Lighting Sandbox**
 (luz dinámica, normal maps y sombras).
+
+## Regiones
+
+1. **Casa y calle** - fortifica las aberturas, recoge madera y sobrevive la noche.
+2. **Mercado** - suministros y combustible.
+3. **Biblioteca** - los registros, abiertos por la investigación de la llave.
+4. **El monte** - sube las terrazas hasta el cráter donde termina la partida.
+
+Ve al borde derecho de una región y pulsa **E** para viajar a la siguiente.
+
+## Créditos
+
+Fondo de la ciudad: Quantiset (CC0). Fuente: VT323 (OFL 1.1). Los personajes
+y el resto del arte son trabajo original del proyecto.
 
 ## Controles
 

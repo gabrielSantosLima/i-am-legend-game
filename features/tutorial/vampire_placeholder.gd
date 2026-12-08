@@ -2,7 +2,7 @@ extends Node2D
 ## Night enemy. Attacks the barricades, enters when they break, hunts the player.
 
 const ASSET_DIR := "res://assets/characters/vampire/"
-const ANIMATIONS := {"idle": 4, "walk": 8, "attack": 6, "burn": 6}
+const ANIMATIONS := {"idle": 2, "walk": 4, "attack": 2, "burn": 4}
 const ATTACK_RANGE := 14.0
 const ATTACK_COOLDOWN := 1.2
 
@@ -29,7 +29,7 @@ func _ready() -> void:
 	health = max_health
 	add_to_group("enemies")
 	_sprite = AnimatedSprite2D.new()
-	_sprite.position = Vector2(0, -48)
+	_sprite.position = Vector2(0, -20)
 	add_child(_sprite)
 	_build_frames()
 	_sprite.play("walk")
@@ -38,9 +38,9 @@ func _ready() -> void:
 	hurtbox.collision_mask = 0
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(30, 60)
+	rect.size = Vector2(20, 38)
 	shape.shape = rect
-	shape.position = Vector2(0, -30)
+	shape.position = Vector2(0, -19)
 	hurtbox.add_child(shape)
 	add_child(hurtbox)
 

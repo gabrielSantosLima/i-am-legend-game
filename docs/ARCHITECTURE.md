@@ -133,3 +133,19 @@ These names are declared in `project.godot`; scripts must use named constants or
 - Prefer explicit types on public functions.
 - No global mutable access outside autoloads.
 - New data-driven content gets a `Resource` definition and a `.tres` instance.
+
+
+## Regions
+
+The world is a chain of scenes rather than one long map:
+
+- `features/tutorial/tutorial.tscn` - the house and its street.
+- `features/world/explore/market.tscn` - the market.
+- `features/world/explore/library.tscn` - the library.
+- `features/world/explore/hill.tscn` - the hill and the crater that ends the run.
+
+`feature/world/explore/explore.gd` is data-driven: each scene exports a `kind`
+that selects size, objective and exits from a table. Exits are `return_door.gd`
+areas; walking to the right edge and pressing E travels forward, the left edge
+travels back. `GameState.region_entry` decides whether the player spawns at the
+left or right edge of the arrival scene.

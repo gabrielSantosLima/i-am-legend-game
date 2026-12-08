@@ -18,7 +18,7 @@ func setup(target: Node2D) -> void:
 func _ready() -> void:
 	position.y = 300.0
 	_sprite = AnimatedSprite2D.new()
-	_sprite.position = Vector2(0, -32 if kind == "dog" else -48)
+	_sprite.position = Vector2(0, -16 if kind == "dog" else -20)
 	add_child(_sprite)
 	_build_frames()
 	_sprite.play("walk")
@@ -88,7 +88,7 @@ func _nearest_enemy() -> Node:
 func _build_frames() -> void:
 	var frames := SpriteFrames.new()
 	if kind == "dog":
-		var animations := {"idle": 4, "walk": 8, "bite": 4, "bark": 4}
+		var animations := {"idle": 2, "walk": 4, "bite": 1, "bark": 1}
 		for name: String in animations:
 			frames.add_animation(name)
 			frames.set_animation_speed(name, 10.0)
@@ -104,7 +104,7 @@ func _build_frames() -> void:
 						canvas.normal_texture = load(normal_path)
 					frames.add_frame(name, canvas)
 	else:
-		var animations := {"idle": 4, "walk": 8, "push": 4}
+		var animations := {"idle": 2, "walk": 4, "push": 1}
 		for name: String in animations:
 			frames.add_animation(name)
 			frames.set_animation_speed(name, 10.0)

@@ -20,10 +20,11 @@ tower-defense games.
 ## Status
 
 Playable campaign prototype. The house loop includes fortification tiers, a fuel
-generator, stake combat, night waves, research with abilities, two allies and a
-scripted ending. Market, library and cremation pit are separate explorable
-locations built from objects, and the run auto-saves so it can be continued from
-the menu. Interior art still benefits from dedicated design passes.
+generator, stake combat, night waves, research with abilities and two allies.
+The world is split into connected regions: the fortified house and its street,
+then the market, then the library, then the hill that climbs to the crater where
+the story ends. Every region is assembled from objects and the run auto-saves so
+it can be continued from the menu.
 
 ## Requirements
 
@@ -41,6 +42,20 @@ godot --path .
 
 The main menu offers **Start** (the tutorial day) and **Lighting Sandbox**
 (dynamic light, normal maps and shadows).
+
+## Regions
+
+1. **House and street** - fortify the openings, gather wood, survive the night.
+2. **Market** - supplies and fuel.
+3. **Library** - the records, opened by the library key research.
+4. **The hill** - climb the terraces to the crater where the run ends.
+
+Walk to the right edge of a region and press **E** to travel to the next one.
+
+## Credits
+
+City backdrop: Quantiset (CC0). Font: VT323 (OFL 1.1). Characters and
+all other art are original project work.
 
 ## Controls
 

@@ -288,51 +288,6 @@ def generate() -> list:
     save(low, "fx/low_health.png", with_normal=False)
 
 
-    ruth = Image.open(ASSETS / "characters/ruth/ruth_idle_00.png").convert("RGBA")
-    silhouette = new(64, 64)
-    source_px = ruth.load()
-    target_px = silhouette.load()
-    for y in range(64):
-        for x in range(64):
-            if source_px[x, y][3] > 0:
-                target_px[x, y] = (7, 8, 12, 255)
-    save(silhouette, "characters/ruth/ruth_silhouette.png")
-    review.append(("ruth silhouette", silhouette))
-
-    def portrait(name: str, skin, skin_light, hair, hair_light, top, eye, beard: bool) -> None:
-        image = new(64, 64)
-        rect(image, 12, 46, 51, 63, top)
-        rect(image, 14, 48, 49, 50, C["dark_wood"])
-        rect(image, 22, 14, 41, 45, skin)
-        rect(image, 21, 16, 23, 42, skin_light)
-        rect(image, 18, 8, 44, 20, hair)
-        rect(image, 16, 12, 19, 40, hair)
-        rect(image, 28, 9, 40, 12, hair_light)
-        rect(image, 35, 26, 38, 28, C["steel_highlight"])
-        rect(image, 36, 27, 37, 28, eye)
-        rect(image, 40, 31, 41, 32, skin_light)
-        rect(image, 30, 36, 37, 38, C["dried_blood"])
-        if beard:
-            rect(image, 27, 38, 38, 44, C["wood_shadow"])
-        else:
-            rect(image, 31, 38, 36, 39, C["blood_shadow"])
-        outline(image)
-        save(image, f"characters/portraits/portrait_{name}.png")
-        review.append((f"portrait {name}", image))
-
-    portrait("player", C["skin_base"], C["skin_light"], C["dark_wood"], C["wood_shadow"], C["brick"], C["void"], True)
-    portrait("ruth", C["skin_light"], C["skin_light"], C["blood_shadow"], C["fresh_blood"], C["steel"], C["void"], False)
-    portrait("vampire", C["steel"], C["steel_highlight"], C["void"], C["deep_shadow"], C["dark_wood"], C["fresh_blood"], False)
-
-    for index in range(3):
-        crowd = new(32, 64)
-        rect(crowd, 10, 8, 21, 20, C["void"])
-        rect(crowd, 6, 20, 25, 50, C["void"])
-        rect(crowd, 10, 50, 14, 63, C["void"])
-        rect(crowd, 18, 50, 22, 63, C["void"])
-        rect(crowd, 12 + index, 14, 14 + index, 15, C["steel"])
-        save(crowd, f"characters/crowd/crowd_{index:02d}.png", with_normal=False)
-
     for index in range(4):
         repair = new(32, 32)
         rect(repair, 0, 0, 31, 31, C["wood_shadow"])

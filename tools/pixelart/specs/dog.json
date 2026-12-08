@@ -1,0 +1,363 @@
+{
+  "name": "dog",
+  "size": [
+    40,
+    32
+  ],
+  "scale": 4,
+  "palette": {
+    ".": "transparent",
+    "#": "#07080c",
+    "f": "#9c7145",
+    "F": "#c49a63",
+    "d": "#5a3d26",
+    "e": "#07080c",
+    "c": "#8a2b2f"
+  },
+  "frames": [
+    {
+      "name": "idle_0",
+      "pixels": [
+        "........................................",
+        "........................................",
+        "........................................",
+        ".............................dddd.......",
+        "..........d..................dddd.......",
+        ".........df..................dddd.......",
+        "........df.................FFddddFFFFF..",
+        ".......df..................FFddddFFFFF..",
+        "......df...................ffffffeffff..",
+        ".....df....................fffffffffff..",
+        "....df.....................ffffffffffffe",
+        "....f....................fffffffffffffff",
+        "........ffffffffffffffffffffffffffffffff",
+        "........fFFFFFFFFFFFFFFFFfffffffffffffff",
+        "........fFFFFFFFFFFFFFFFFfffffffffffffff",
+        "........ffffffffffffffffffffffffffffff..",
+        "........ffffffffffffffffffffffffffffff..",
+        "........fffffffffffffffffffccccc........",
+        "........fffffffffffffffffffccccc........",
+        "........ffffffffffffffffffffffff........",
+        "........dddddddddddddddddfffffff........",
+        "........dddddddddddddddddfdddfddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........fffff.fffff.....fffffffff.....",
+        "........................................",
+        "........................................"
+      ],
+      "ops": [
+        {
+          "op": "outline",
+          "color": "#"
+        }
+      ]
+    },
+    {
+      "name": "idle_1",
+      "pixels": [
+        "........................................",
+        "........................................",
+        "........................................",
+        ".............................dddd.......",
+        ".............................dddd.......",
+        ".............................dddd.......",
+        "...........................FFddddFFFFF..",
+        "..........d................FFddddFFFFF..",
+        ".........df................ffffffeffff..",
+        "........df.................fffffffffff..",
+        ".......df..................ffffffffffffe",
+        "......df.................fffffffffffffff",
+        ".....df.ffffffffffffffffffffffffffffffff",
+        "....df..fFFFFFFFFFFFFFFFFfffffffffffffff",
+        "....f...fFFFFFFFFFFFFFFFFfffffffffffffff",
+        "........ffffffffffffffffffffffffffffff..",
+        "........ffffffffffffffffffffffffffffff..",
+        "........fffffffffffffffffffccccc........",
+        "........fffffffffffffffffffccccc........",
+        "........ffffffffffffffffffffffff........",
+        "........dddddddddddddddddfffffff........",
+        "........dddddddddddddddddfdddfddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........fffff.fffff.....fffffffff.....",
+        "........................................",
+        "........................................"
+      ],
+      "ops": [
+        {
+          "op": "outline",
+          "color": "#"
+        }
+      ]
+    },
+    {
+      "name": "walk_0",
+      "pixels": [
+        "........................................",
+        "........................................",
+        "........................................",
+        ".............................dddd.......",
+        ".............................dddd.......",
+        ".............................dddd.......",
+        "..........d................FFddddFFFFF..",
+        ".........df................FFddddFFFFF..",
+        "........df.................ffffffeffff..",
+        ".......df..................fffffffffff..",
+        "......df...................ffffffffffffe",
+        ".....df..................fffffffffffffff",
+        "....df..ffffffffffffffffffffffffffffffff",
+        "....f...fFFFFFFFFFFFFFFFFfffffffffffffff",
+        "........fFFFFFFFFFFFFFFFFfffffffffffffff",
+        "........ffffffffffffffffffffffffffffff..",
+        "........ffffffffffffffffffffffffffffff..",
+        "........fffffffffffffffffffccccc........",
+        "........fffffffffffffffffffccccc........",
+        "........ffffffffffffffffffffffff........",
+        "........dddddddddddddddddfffffff........",
+        "........dddddddddddddddddddffffddd......",
+        "........ddd......ddd....ddd....ddd......",
+        "........ddd......ddd....ddd....ddd......",
+        "........ddd......ddd....ddd....ddd......",
+        "........ddd......ddd....ddd....ddd......",
+        "........ddd......ddd....ddd....ddd......",
+        "........ddd......ddd....ddd....ddd......",
+        "........ddd......ddd....ddd....ddd......",
+        "........fffff....fffff..fffff..fffff....",
+        "........................................",
+        "........................................"
+      ],
+      "ops": [
+        {
+          "op": "outline",
+          "color": "#"
+        }
+      ]
+    },
+    {
+      "name": "walk_1",
+      "pixels": [
+        "........................................",
+        "........................................",
+        "........................................",
+        ".............................dddd.......",
+        "..........d..................dddd.......",
+        ".........df..................dddd.......",
+        "........df.................FFddddFFFFF..",
+        ".......df..................FFddddFFFFF..",
+        "......df...................ffffffeffff..",
+        ".....df....................fffffffffff..",
+        "....df.....................ffffffffffffe",
+        "....f....................fffffffffffffff",
+        "........ffffffffffffffffffffffffffffffff",
+        "........fFFFFFFFFFFFFFFFFfffffffffffffff",
+        "........fFFFFFFFFFFFFFFFFfffffffffffffff",
+        "........ffffffffffffffffffffffffffffff..",
+        "........ffffffffffffffffffffffffffffff..",
+        "........fffffffffffffffffffccccc........",
+        "........fffffffffffffffffffccccc........",
+        "........ffffffffffffffffffffffff........",
+        "........dddddddddddddddddfffffff........",
+        "........dddddddddddddddddffdddddd.......",
+        "...........ddd.ddd.........dddddd.......",
+        "...........ddd.ddd.........dddddd.......",
+        "...........ddd.ddd.........dddddd.......",
+        "...........ddd.ddd.........dddddd.......",
+        "...........ddd.ddd.........dddddd.......",
+        "...........ddd.ddd.........dddddd.......",
+        "...........ffffddd.........fffddd.......",
+        "...............fffff..........fffff.....",
+        "........................................",
+        "........................................"
+      ],
+      "ops": [
+        {
+          "op": "outline",
+          "color": "#"
+        }
+      ]
+    },
+    {
+      "name": "walk_2",
+      "pixels": [
+        "........................................",
+        "........................................",
+        "........................................",
+        ".............................dddd.......",
+        ".............................dddd.......",
+        ".............................dddd.......",
+        "..........d................FFddddFFFFF..",
+        ".........df................FFddddFFFFF..",
+        "........df.................ffffffeffff..",
+        ".......df..................fffffffffff..",
+        "......df...................ffffffffffffe",
+        ".....df..................fffffffffffffff",
+        "....df..ffffffffffffffffffffffffffffffff",
+        "....f...fFFFFFFFFFFFFFFFFfffffffffffffff",
+        "........fFFFFFFFFFFFFFFFFfffffffffffffff",
+        "........ffffffffffffffffffffffffffffff..",
+        "........ffffffffffffffffffffffffffffff..",
+        "........fffffffffffffffffffccccc........",
+        "........fffffffffffffffffffccccc........",
+        "........ffffffffffffffffffffffff........",
+        "........dddddddddddddddddfffffff........",
+        "........dddddddddddddddddfffffff.ddd....",
+        ".............ddd...dddddd........ddd....",
+        ".............ddd...dddddd........ddd....",
+        ".............ddd...dddddd........ddd....",
+        ".............ddd...dddddd........ddd....",
+        ".............ddd...dddddd........ddd....",
+        ".............ddd...dddddd........ddd....",
+        ".............ddd...dddddd........ddd....",
+        ".............fffff.ffffffff......fffff..",
+        "........................................",
+        "........................................"
+      ],
+      "ops": [
+        {
+          "op": "outline",
+          "color": "#"
+        }
+      ]
+    },
+    {
+      "name": "walk_3",
+      "pixels": [
+        "........................................",
+        "........................................",
+        "........................................",
+        ".............................dddd.......",
+        ".............................dddd.......",
+        ".............................dddd.......",
+        "...........................FFddddFFFFF..",
+        "...........................FFddddFFFFF..",
+        "..........d................ffffffeffff..",
+        ".........df................fffffffffff..",
+        "........df.................ffffffffffffe",
+        ".......df................fffffffffffffff",
+        "......dfffffffffffffffffffffffffffffffff",
+        ".....df.fFFFFFFFFFFFFFFFFfffffffffffffff",
+        "....df..fFFFFFFFFFFFFFFFFfffffffffffffff",
+        "....f...ffffffffffffffffffffffffffffff..",
+        "........ffffffffffffffffffffffffffffff..",
+        "........fffffffffffffffffffccccc........",
+        "........fffffffffffffffffffccccc........",
+        "........ffffffffffffffffffffffff........",
+        "........dddddddddddddddddfffffff........",
+        "........ddddddddddddddddddddfddd........",
+        ".........ddd....ddd......ddd.ddd........",
+        ".........ddd....ddd......ddd.ddd........",
+        ".........ddd....ddd......ddd.ddd........",
+        ".........ddd....ddd......ddd.ddd........",
+        ".........ddd....ddd......ddd.ddd........",
+        ".........ddd....ddd......ddd.ddd........",
+        ".........ddd....fffff....ddd.fffff......",
+        ".........fffff...........fffff..........",
+        "........................................",
+        "........................................"
+      ],
+      "ops": [
+        {
+          "op": "outline",
+          "color": "#"
+        }
+      ]
+    },
+    {
+      "name": "bite",
+      "pixels": [
+        "........................................",
+        "........................................",
+        "........................................",
+        "........................................",
+        "........................................",
+        "........................................",
+        "..........d.............................",
+        ".........df.............................",
+        "........df...................dddd.......",
+        ".......df....................dddd.......",
+        "......df.....................dddd.......",
+        ".....df..................ffFFddddFFFFF..",
+        "....df..fffffffffffffffffffFFddddFFFFF..",
+        "....f...fFFFFFFFFFFFFFFFFffffffffeffff..",
+        "........fFFFFFFFFFFFFFFFFfffffffffffff..",
+        "........fffffffffffffffffffffffffffffffe",
+        "........ffffffffffffffffffffffffffffffff",
+        "........fffffffffffffffffffcccccffffffff",
+        "........fffffffffffffffffffcccccffffffff",
+        "........fffffffffffffffffffffffffffeeeff",
+        "........dddddddddddddddddfffffffffffff..",
+        "........dddddddddddddddddfdddfdddfffff..",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........fffff.fffff.....fffffffff.....",
+        "........................................",
+        "........................................"
+      ],
+      "ops": [
+        {
+          "op": "outline",
+          "color": "#"
+        }
+      ]
+    },
+    {
+      "name": "bark",
+      "pixels": [
+        ".............................dddd.......",
+        ".............................dddd.......",
+        ".............................dddd.......",
+        "..........d................FFddddFFFFF..",
+        ".........df................FFddddFFFFF..",
+        "........df.................ffffffeffff..",
+        ".......df..................fffffffffff..",
+        "......df...................ffffffffffffe",
+        ".....df....................fffffffffffff",
+        "....df.....................fffffffffffff",
+        "....f......................fffffffffffff",
+        ".........................ffffffffffeeeff",
+        "........ffffffffffffffffffffffffffffff..",
+        "........fFFFFFFFFFFFFFFFFfffffffffffff..",
+        "........fFFFFFFFFFFFFFFFFfffffff........",
+        "........ffffffffffffffffffffffff........",
+        "........ffffffffffffffffffffffff........",
+        "........fffffffffffffffffffccccc........",
+        "........fffffffffffffffffffccccc........",
+        "........ffffffffffffffffffffffff........",
+        "........dddddddddddddddddfffffff........",
+        "........dddddddddddddddddfdddfddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........ddd...ddd.......ddd.ddd.......",
+        "..........fffff.fffff.....fffffffff.....",
+        "........................................",
+        "........................................"
+      ],
+      "ops": [
+        {
+          "op": "outline",
+          "color": "#"
+        }
+      ]
+    }
+  ]
+}

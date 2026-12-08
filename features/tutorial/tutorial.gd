@@ -104,57 +104,41 @@ func _build_world() -> void:
 		frame.z_index = -5
 		add_child(frame)
 
-	_add_sprite("res://assets/environment/house/facade.png", Vector2(800, 236), -12)
-	_add_sprite("res://assets/environment/street/burnt_house.png", Vector2(1040, 236), -12)
-	_add_sprite("res://assets/environment/street/dead_tree.png", Vector2(1450, 236), -8)
-	_add_sprite("res://assets/environment/house/fence.png", Vector2(820, 268), -8)
-	_add_sprite("res://assets/environment/house/fence.png", Vector2(860, 268), -8)
-	_add_sprite("res://assets/environment/street/street_lamp.png", Vector2(930, 236), -8)
-	_add_sprite("res://assets/environment/street/street_lamp.png", Vector2(1500, 236), -8)
-	_add_sprite("res://assets/environment/street/car_burnt.png", Vector2(1080, 268), -7)
-	_add_sprite("res://assets/environment/street/bush_dead.png", Vector2(1220, 284), -7)
-	_add_sprite("res://assets/environment/street/bush_dead.png", Vector2(1560, 284), -7)
-	_add_sprite("res://assets/environment/street/sign.png", Vector2(960, 276), -7)
-	_add_sprite("res://assets/environment/street/debris_01.png", Vector2(1200, 284), -7)
-	# Market district.
-	_add_sprite("res://assets/environment/props/market_shelf.png", Vector2(1640, 252), -8)
-	_add_sprite("res://assets/environment/props/market_shelf.png", Vector2(1740, 252), -8)
-	_add_sprite("res://assets/environment/props/market_counter.png", Vector2(1680, 276), -7)
-	_add_sprite("res://assets/environment/props/register.png", Vector2(1700, 260), -7)
-	_add_sprite("res://assets/environment/props/cart.png", Vector2(1840, 276), -7)
-	_add_sprite("res://assets/environment/props/crate.png", Vector2(1900, 268), -7)
-	_add_sprite("res://assets/environment/street/sign.png", Vector2(1580, 276), -7)
-	# Library.
-	_add_sprite("res://assets/environment/library/library_facade.png", Vector2(2020, 236), -12)
-	_add_sprite("res://assets/environment/openings/library_gate.png", Vector2(2050, 268), -7)
-	_add_sprite("res://assets/environment/street/sign.png", Vector2(1980, 276), -7)
-	# Cremation pit.
-	_add_sprite("res://assets/environment/props/ash_mound.png", Vector2(2200, 284), -8)
-	_add_sprite("res://assets/environment/props/ash_mound.png", Vector2(2300, 284), -8)
-	_add_sprite("res://assets/environment/props/bones.png", Vector2(2260, 292), -7)
-	_add_sprite("res://assets/environment/props/crane.png", Vector2(2300, 236), -7)
-	_add_sprite("res://assets/environment/street/sign.png", Vector2(2160, 276), -7)
+	_add_prop("res://assets/environment/house/facade.png", 800, 300, -12, 2.0)
+	_add_prop("res://assets/environment/house/fence.png", 940, 300, -8)
+	_add_prop("res://assets/environment/house/fence.png", 972, 300, -8)
+	_add_prop("res://assets/environment/street/street_lamp.png", 1010, 300, -8, 2.0)
+	_add_prop("res://assets/environment/street/sign.png", 1060, 300, -7)
+	_add_prop("res://assets/environment/street/car_burnt.png", 1120, 300, -7, 2.0)
+	_add_prop("res://assets/environment/street/debris_01.png", 1270, 300, -7)
+	_add_prop("res://assets/environment/street/bush_dead.png", 1310, 300, -7)
+	_add_prop("res://assets/environment/street/burnt_house.png", 1380, 300, -12, 2.0)
+	_add_prop("res://assets/environment/street/dead_tree.png", 1620, 300, -8, 2.0)
+	_add_prop("res://assets/environment/street/street_lamp.png", 1700, 300, -8, 2.0)
+	_add_prop("res://assets/environment/street/car_burnt.png", 1780, 300, -7, 2.0)
+	_add_prop("res://assets/environment/street/bush_dead.png", 1930, 300, -7)
+	_add_prop("res://assets/environment/street/burnt_house.png", 2000, 300, -12, 2.0)
+	_add_prop("res://assets/environment/street/dead_tree.png", 2220, 300, -8, 2.0)
+	_add_prop("res://assets/environment/house/fence.png", 2300, 300, -8)
+	_add_prop("res://assets/environment/street/sign.png", 2340, 300, -7)
 	_create_door(
-		Vector2(1580, 300), "E  Enter the market", "res://features/world/explore/market.tscn"
-	)
-	_create_door(
-		Vector2(1980, 300),
-		"E  Enter the library",
-		"res://features/world/explore/library.tscn",
-		true
-	)
-	_create_door(
-		Vector2(2160, 300), "E  Enter the cremation pit", "res://features/world/explore/pit.tscn"
+		Vector2(WORLD_WIDTH - 40, 300),
+		"E  Follow the road to the market",
+		"res://features/world/explore/market.tscn"
 	)
 
-	_add_sprite("res://assets/environment/props/sofa.png", Vector2(40, 276), -5)
-	_add_sprite("res://assets/environment/props/rug.png", Vector2(50, 300), -7)
-	_add_sprite("res://assets/environment/props/table.png", Vector2(160, 280), -5)
-	_add_sprite("res://assets/environment/props/tv.png", Vector2(230, 276), -5)
-	_add_sprite("res://assets/environment/props/fireplace.png", Vector2(300, 268), -5)
-	_add_sprite("res://assets/environment/props/lamp.png", Vector2(388, 252), -5)
-	_add_sprite("res://assets/environment/props/bookshelf.png", Vector2(620, 252), -5)
-	_add_sprite("res://assets/environment/props/crate.png", Vector2(668, 268), -5)
+	_add_prop("res://assets/environment/props/sofa.png", 40, 300, -5)
+	_add_prop("res://assets/environment/props/rug.png", 50, 300, -7)
+	_add_prop("res://assets/environment/props/table.png", 160, 300, -5)
+	_add_prop("res://assets/environment/props/tv.png", 230, 300, -5)
+	_add_prop("res://assets/environment/props/fireplace.png", 300, 300, -5)
+	_add_prop("res://assets/environment/props/lamp.png", 388, 300, -5)
+	_add_prop("res://assets/environment/props/bookshelf.png", 620, 300, -5)
+	_add_prop("res://assets/environment/props/crate.png", 668, 300, -5)
+	_add_prop("res://assets/environment/props/poster.png", 96, 214, -6)
+	_add_prop("res://assets/environment/props/clock.png", 150, 196, -6)
+	_add_prop("res://assets/environment/props/mirror.png", 704, 218, -6)
+	_add_prop("res://assets/environment/props/armchair.png", 560, 300, -5)
 
 	_add_collision(Rect2(0, 300, WORLD_WIDTH, 60))
 	_add_collision(Rect2(-20, 0, 20, 360))
@@ -186,6 +170,13 @@ func _add_sprite(path: String, position: Vector2, z: int = 0) -> Sprite2D:
 	sprite.position = position
 	sprite.z_index = z
 	add_child(sprite)
+	return sprite
+
+
+func _add_prop(path: String, x: float, base_y: float, z: int = 0, factor: float = 1.0) -> Sprite2D:
+	var sprite := _add_sprite(path, Vector2.ZERO, z)
+	sprite.scale = Vector2(factor, factor)
+	sprite.position = Vector2(x, base_y - sprite.texture.get_height() * factor)
 	return sprite
 
 
@@ -254,6 +245,20 @@ func _create_pickup(
 
 
 func _create_barricade(opening_id: String, kind: String, position: Vector2) -> void:
+	if kind == "window":
+		var glass := Sprite2D.new()
+		glass.texture = load("res://assets/environment/street/sky_day.png")
+		glass.region_enabled = true
+		glass.region_rect = Rect2(200, 40, 96, 80)
+		glass.position = position
+		glass.z_index = -10
+		add_child(glass)
+		var frame := Sprite2D.new()
+		frame.texture = load("res://assets/environment/openings/window_frame.png")
+		frame.scale = Vector2(0.25, 0.25)
+		frame.position = position
+		frame.z_index = -9
+		add_child(frame)
 	var barricade := Area2D.new()
 	barricade.set_script(BARRICADE_SCRIPT)
 	barricade.opening_id = opening_id
@@ -315,7 +320,7 @@ func _on_phase_changed(phase: int) -> void:
 		SaveService.save_game(1)
 	else:
 		_night = false
-		_tween_ambient(Color.WHITE, 1.0)
+		_tween_ambient(Color(1.12, 1.1, 1.05), 1.0)
 
 
 func _on_night_survived(day: int) -> void:

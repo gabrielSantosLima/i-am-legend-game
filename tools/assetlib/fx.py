@@ -153,7 +153,7 @@ def generate() -> None:
             dx = (x - 320) / 320
             dy = (y - 180) / 180
             distance = math.sqrt(dx * dx + dy * dy)
-            alpha = int(max(0.0, min(1.0, (distance - 0.55) * 1.6)) * 200)
+            alpha = int(max(0.0, min(1.0, (distance - 0.72) * 1.9)) * 120)
             if alpha:
                 vignette.putpixel((x, y), (7, 8, 12, alpha))
     save(vignette, "fx/vignette.png", with_normal=False)

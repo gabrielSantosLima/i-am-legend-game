@@ -145,39 +145,37 @@ def generate_tiles() -> list:
         _speckle(img, C["iron"], 25, 16)
 
     def market_wall(img):
-        _bricks(img, C["brick"], C["dark_wood"], 10, 6)
-        rect(img, 4, 6, 27, 20, C["steel_highlight"])
-        rect(img, 6, 8, 25, 18, C["brick"])
-        _speckle(img, C["dark_wood"], 27, 15)
+        rect(img, 0, 0, 31, 31, C["skin_light"])
+        _speckle(img, C["skin_shadow"], 13, 22)
+        line(img, [(0, 1), (31, 1)], C["skin_base"])
+        for x in (0, 31):
+            line(img, [(x, 0), (x, 31)], C["skin_shadow"])
+        rect(img, 0, 24, 31, 31, C["wood_base"])
+        rect(img, 0, 24, 31, 25, C["wood_light"])
+        line(img, [(0, 31), (31, 31)], C["wood_shadow"])
 
     def market_floor(img):
-        _checker(img, C["leather"], C["wood_shadow"], 8)
-        _speckle(img, C["dark_wood"], 29, 18)
+        _planks(img, C["wood_base"], C["wood_shadow"])
+        _speckle(img, C["wood_light"], 29, 12)
 
     def library_wall(img):
-        rect(img, 0, 0, 31, 31, C["wood_shadow"])
-        for x in (0, 10, 20, 30):
-            line(img, [(x, 0), (x, 31)], C["dark_wood"])
+        rect(img, 0, 0, 31, 31, C["wood_light"])
+        for x in (0, 16):
+            rect(img, x, 0, x, 31, C["wood_base"])
         for y in (7, 15, 23):
-            rect(img, 0, y, 31, y + 5, C["wood_shadow"])
-            for x in range(1, 31, 4):
-                rect(img, x, y + 1, x + 1, y + 3, C["dried_blood"] if x % 8 else C["olive"])
-        _speckle(img, C["void"], 31, 12)
+            line(img, [(0, y), (31, y)], C["leather"])
+        rect(img, 0, 26, 31, 31, C["wood_base"])
+        _speckle(img, C["wood_shadow"], 23, 10)
 
     def library_floor(img):
-        _planks(img, C["wood_shadow"], C["dark_wood"])
-        rect(img, 10, 9, 21, 23, C["dried_blood"])
-        border(img, 10, 9, 21, 23, C["blood_shadow"], 1)
+        _planks(img, C["wood_base"], C["wood_shadow"])
+        _speckle(img, C["wood_light"], 31, 14)
 
     def pit(img):
-        rect(img, 0, 0, 31, 31, C["dark_wood"])
-        _speckle(img, C["wood_shadow"], 33, 60)
-        _speckle(img, C["steel"], 34, 14)
-        for _ in range(4):
-            rng = random.Random(35)
-            x = rng.randint(2, 28)
-            y = rng.randint(2, 28)
-            rect(img, x, y, x + 2, y, C["steel_highlight"])
+        rect(img, 0, 0, 31, 31, C["dark_base"])
+        _speckle(img, C["shadow"], 33, 50)
+        _speckle(img, C["moonlit_stone"], 36, 18)
+        _speckle(img, C["deep_shadow"], 34, 14)
 
     def prison_wall(img):
         _bricks(img, C["iron"], C["void"], 16, 8)
@@ -338,6 +336,67 @@ def generate_exterior() -> list:
         for wx in (x + 12, x + 38):
             rect(houses, wx, 120 - height + 14, wx + 8, 120 - height + 24, C["void"])
     save(houses, "environment/street/parallax_houses.png", with_normal=False)
+
+    day = new(640, 360)
+    for y in range(360):
+        t = y / 239
+        if t < 0.35:
+            color = C["cool_mid"]
+        elif t < 0.8:
+            color = C["moon_highlight"]
+        else:
+            color = C["cold_specular"]
+        rect(day, 0, y, 639, y, color)
+    for x, y, w in ((80, 60, 90), (300, 36, 120), (470, 88, 70)):
+        rect(day, x, y, x + w, y + 3, C["cold_specular"])
+        rect(day, x + 12, y - 4, x + w - 12, y - 1, C["cold_specular"])
+    save(day, "environment/street/sky_day.png", with_normal=False)
+    review.append(("sky day", day))
+
+    mountains = new(640, 240)
+    rng = random.Random(91)
+    peaks = [(0, 240), (0, 150), (90, 70), (170, 130), (260, 40), (340, 120), (430, 60), (520, 140), (600, 90), (640, 160), (640, 240)]
+    poly(mountains, peaks, C["cool_mid"])
+    ridge = [(0, 240), (0, 168), (90, 92), (170, 150), (260, 62), (340, 140), (430, 82), (520, 158), (600, 110), (640, 178), (640, 240)]
+    poly(mountains, ridge, C["moonlit_stone"])
+    for x, y in ((84, 104), (255, 74), (424, 94), (596, 122)):
+        line(mountains, [(x, y), (x + 18, y + 40)], C["night_sky"])
+        line(mountains, [(x + 18, y + 40), (x + 34, y + 26)], C["night_sky"])
+    save(mountains, "environment/street/mountains.png", with_normal=False)
+    review.append(("mountains", mountains))
+
+    treeline = new(640, 120)
+    rng = random.Random(77)
+    for x in range(0, 640, 34):
+        height = rng.randint(60, 110)
+        poly(
+            treeline,
+            [(x, 120), (x + 17, 120 - height), (x + 34, 120)],
+            C["deep_shadow"],
+        )
+        poly(
+            treeline,
+            [(x + 17, 120 - height), (x + 26, 120), (x + 34, 120)],
+            C["void"],
+        )
+    for x in range(0, 640, 34):
+        rect(treeline, x + 15, 108, x + 19, 120, C["void"])
+    save(treeline, "environment/street/treeline.png", with_normal=False)
+    review.append(("treeline", treeline))
+
+    crater = new(560, 180)
+    ellipse(crater, 0, 40, 559, 179, C["iron"])
+    ellipse(crater, 40, 62, 519, 179, C["iron_shadow"])
+    ellipse(crater, 110, 84, 449, 179, C["dark_base"])
+    ellipse(crater, 190, 112, 369, 179, C["void"])
+    arc = [
+        (int(280 + 278 * math.cos(a)), int(110 + 70 * math.sin(a)))
+        for a in [math.pi * (1 + i / 40) for i in range(0, 21)]
+    ]
+    line(crater, arc, C["steel_highlight"])
+    outline(crater)
+    save(crater, "environment/street/crater_rim.png")
+    review.append(("crater rim", crater))
 
     return review
 

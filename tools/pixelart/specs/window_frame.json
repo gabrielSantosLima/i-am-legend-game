@@ -1,0 +1,80 @@
+{
+  "name": "window_frame",
+  "size": [
+    40,
+    48
+  ],
+  "scale": 4,
+  "palette": {
+    ".": "transparent",
+    "#": "#07080c",
+    "d": "#2a1c14",
+    "w": "#5a3d26",
+    "W": "#7a5533",
+    "g": "#2b3a52",
+    "G": "#3a506b",
+    "L": "#93b4c4",
+    "s": "#6d7480"
+  },
+  "frames": [
+    {
+      "name": "frame",
+      "pixels": [
+        "........................................",
+        ".wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww.",
+        ".wWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWw.",
+        ".wWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWw.",
+        ".wWWgggGggggggGgggwwwwggggggGggggggGWWw.",
+        ".wWWgggLggggggLgggwwwwggggggLggggggLWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwWWw.",
+        ".wWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWw.",
+        ".wWWwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWgGGgggggggggggwwwwgggggggggggGGgWWw.",
+        ".wWWggggggggggggggwwwwggggggggggggggWWw.",
+        ".wWWggggggggggggggwwwwggggggggggggggWWw.",
+        ".wWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWw.",
+        ".wWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWw.",
+        ".wWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWw.",
+        "..WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW..",
+        "..WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW..",
+        "ssssssssssssssssssssssssssssssssssssssss",
+        "ssssssssssssssssssssssssssssssssssssssss",
+        "ssssssssssssssssssssssssssssssssssssssss",
+        "dddddddddddddddddddddddddddddddddddddddd"
+      ],
+      "ops": [
+        {
+          "op": "outline",
+          "color": "#"
+        }
+      ]
+    }
+  ]
+}
