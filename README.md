@@ -1,27 +1,43 @@
+<div align="center">
+
 # I Am Legend - The Game
 
-A survival and tower-defense game built with Godot. Prepare a fortified house by
-day, explore for resources and research the vampires, then defend the house from
-nightly hordes.
+A survival and tower-defense game about preparing a fortified house by day and defending it from vampire hordes by night.
+
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://gabrielSantosLima.github.io/i-am-legend-game/)
+[![Release](https://img.shields.io/github/v/release/gabrielSantosLima/i-am-legend-game?label=release)](https://github.com/gabrielSantosLima/i-am-legend-game/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+[English](README.md) | [Português (Brasil)](README.pt-BR.md) | [Español](README.es.md)
+
+</div>
+
+A single-player game built with Godot. Each day is spent exploring, gathering
+resources and researching the vampires; each night is spent defending a
+fortified house until sunrise. It is aimed at players who enjoy survival and
+tower-defense games.
 
 ## Status
 
 Repository setup only. The harness configuration, release pipeline and agent
 skills are in place; game code has not been added yet.
 
-## Development
+## Requirements
 
-- Engine: Godot (project files not added yet).
-- Web export is the shipping target; desktop builds can be added later.
+- Godot engine, to open and run the project once it exists.
+- A modern browser for the web build.
 
-## Repository conventions
+## Releasing
 
-- Read `AGENTS.md` before contributing.
-- Commits follow Conventional Commits in English.
-- Releases are cut through the `Release` workflow; never tag by hand.
-- Universal skills live in `.agents/skills/` and are maintained in the harness
-  repository.
+Releases are cut through the `Release` GitHub Action; tags are never created by
+hand. The version comes from the latest `vX.Y.Z` tag, and the first release is
+`v0.1.0`.
+
+```bash
+gh workflow run release.yml -f bump=minor -f summary="Initial release"
+```
 
 ## License
 
-MIT. See `LICENSE`.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file
+for details.
