@@ -1,17 +1,15 @@
 extends Control
-## Main menu. The only place that decides between a new run and the sandbox.
+## Main menu: start a new run or continue the saved one.
 
 const GAMEPLAY_SCENE := "res://features/tutorial/tutorial.tscn"
-const SANDBOX_SCENE := "res://features/sandbox/lighting_sandbox.tscn"
 
-@onready var _version_label: Label = $Layout/VersionLabel
+@onready var _version_label: Label = $Panel/Layout/VersionLabel
 
 
 func _ready() -> void:
-	$Layout/StartButton.pressed.connect(_on_start_pressed)
-	$Layout/ContinueButton.pressed.connect(_on_continue_pressed)
-	$Layout/SandboxButton.pressed.connect(_on_sandbox_pressed)
-	$Layout/ContinueButton.visible = SaveService.has_slot(1)
+	$Panel/Layout/StartButton.pressed.connect(_on_start_pressed)
+	$Panel/Layout/ContinueButton.pressed.connect(_on_continue_pressed)
+	$Panel/Layout/ContinueButton.visible = SaveService.has_slot(1)
 	var version: String = str(ProjectSettings.get_setting("application/config/version", "0.1.0"))
 	_version_label.text = "v%s" % version
 
@@ -29,7 +27,3 @@ func _on_continue_pressed() -> void:
 	GameState.set_flag("in_run", true)
 	GameClock.running = true
 	Router.goto(GAMEPLAY_SCENE)
-
-
-func _on_sandbox_pressed() -> void:
-	Router.goto(SANDBOX_SCENE)

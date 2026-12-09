@@ -1,6 +1,43 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://features/ui/main_menu/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/environment/street/city1_pale.png" id="2_art"]
+
+[sub_resource type="StyleBoxFlat" id="panel_style"]
+bg_color = Color(0.04, 0.045, 0.06, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.94, 0.79, 0.64, 0.55)
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxFlat" id="button_normal"]
+bg_color = Color(0.08, 0.09, 0.12, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.94, 0.79, 0.64, 0.45)
+
+[sub_resource type="StyleBoxFlat" id="button_hover"]
+bg_color = Color(0.16, 0.12, 0.12, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.94, 0.79, 0.64, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="button_pressed"]
+bg_color = Color(0.05, 0.05, 0.07, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.94, 0.79, 0.64, 0.9)
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -20,66 +57,92 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.035, 0.04, 0.055, 1)
 
-[node name="Layout" type="VBoxContainer" parent="."]
+[node name="Art" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_art")
+expand_mode = 1
+stretch_mode = 6
+modulate = Color(0.45, 0.48, 0.55, 1)
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.025, 0.035, 0.55)
+
+[node name="Panel" type="PanelContainer" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -170.0
-offset_top = -120.0
-offset_right = 170.0
-offset_bottom = 120.0
+offset_left = -150.0
+offset_top = -130.0
+offset_right = 150.0
+offset_bottom = 130.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 10
+theme_override_styles/panel = SubResource("panel_style")
+
+[node name="Layout" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
 alignment = 1
 
-[node name="TitleLabel" type="Label" parent="Layout"]
+[node name="TitleLabel" type="Label" parent="Panel/Layout"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
-text = "I Am Legend"
+theme_override_colors/font_color = Color(0.94, 0.79, 0.64, 1)
+theme_override_font_sizes/font_size = 36
+text = "I AM LEGEND"
 horizontal_alignment = 1
 
-[node name="SubtitleLabel" type="Label" parent="Layout"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.65, 0.68, 0.75, 1)
-text = "The Game"
-horizontal_alignment = 1
-
-[node name="Spacer" type="Control" parent="Layout"]
-custom_minimum_size = Vector2(0, 12)
-layout_mode = 2
-
-[node name="StartButton" type="Button" parent="Layout"]
-custom_minimum_size = Vector2(240, 40)
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Start"
-
-[node name="ContinueButton" type="Button" parent="Layout"]
-custom_minimum_size = Vector2(240, 40)
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Continue"
-
-[node name="SandboxButton" type="Button" parent="Layout"]
-custom_minimum_size = Vector2(240, 40)
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Lighting Sandbox"
-
-[node name="CreditsLabel" type="Label" parent="Layout"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.45, 0.48, 0.55, 1)
-theme_override_font_sizes/font_size = 10
-text = "Characters: CraftPix, GandalfHardcore, DadddyDarko, Estudio Rocaña · City: Quantiset (CC0) · Font: VT323 (OFL)"
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="VersionLabel" type="Label" parent="Layout"]
+[node name="SubtitleLabel" type="Label" parent="Panel/Layout"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.58, 0.65, 1)
+theme_override_font_sizes/font_size = 14
+text = "THE GAME"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="Panel/Layout"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="Panel/Layout"]
+custom_minimum_size = Vector2(240, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.94, 0.79, 0.64, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.75, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("button_normal")
+theme_override_styles/hover = SubResource("button_hover")
+theme_override_styles/pressed = SubResource("button_pressed")
+text = "Start"
+
+[node name="ContinueButton" type="Button" parent="Panel/Layout"]
+custom_minimum_size = Vector2(240, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.94, 0.79, 0.64, 1)
+theme_override_colors/font_hover_color = Color(1, 0.9, 0.75, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("button_normal")
+theme_override_styles/hover = SubResource("button_hover")
+theme_override_styles/pressed = SubResource("button_pressed")
+text = "Continue"
+
+[node name="VersionLabel" type="Label" parent="Panel/Layout"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.43, 0.5, 1)
+theme_override_font_sizes/font_size = 10
 text = "v0.1.0"
 horizontal_alignment = 1
