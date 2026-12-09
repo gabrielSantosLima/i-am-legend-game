@@ -26,6 +26,7 @@ GameState="*res://core/autoload/game_state.gd"
 GameClock="*res://core/autoload/game_clock.gd"
 SaveService="*res://core/autoload/save_service.gd"
 Router="*res://core/autoload/router.gd"
+AudioManager="*res://core/autoload/audio_manager.gd"
 
 [display]
 

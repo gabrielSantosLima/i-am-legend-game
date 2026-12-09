@@ -30,4 +30,5 @@ func _ready() -> void:
 
 func interact(_by: Node) -> void:
 	GameState.add_resource(resource_id, amount)
+	AudioManager.play_effect("pickup")
 	queue_free()
