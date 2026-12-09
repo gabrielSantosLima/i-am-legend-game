@@ -137,10 +137,13 @@ func _test_full_run() -> void:
 		state.add_resource(resource, 60)
 	var wood_before: int = state.resource_amount("wood")
 	for barricade: Node in _find_all(house, BARRICADE_PATH):
+		player.position.x = barricade.position.x - 20.0
+		await _wait(0.3)
 		for step in 3:
-			barricade.set_repairing(true)
+			Input.action_press("repair")
 			await _wait(2.4)
-			barricade.set_repairing(false)
+			Input.action_release("repair")
+			await _wait(0.2)
 		_check(
 			barricade.tier == Fortification.MAX_TIER,
 			"%s reaches the top tier" % barricade.opening_id
