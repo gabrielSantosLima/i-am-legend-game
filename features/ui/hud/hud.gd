@@ -133,6 +133,7 @@ func _build() -> void:
 	_health_fill.position = Vector2(20, 42)
 	_health_fill.size = Vector2(60, 6)
 	_health_fill.stretch_mode = TextureRect.STRETCH_SCALE
+	_health_fill.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_health_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_health_fill)
 

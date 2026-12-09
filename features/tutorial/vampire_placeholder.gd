@@ -34,8 +34,8 @@ func _ready() -> void:
 	health = max_health
 	add_to_group("enemies")
 	_sprite = AnimatedSprite2D.new()
-	_sprite.position = Vector2(0, -23)
-	_sprite.scale = Vector2(1.5, 1.5)
+	_sprite.position = Vector2(0, -16)
+	_sprite.scale = Vector2(1.0, 1.0)
 	add_child(_sprite)
 	_build_frames()
 	_sprite.play("walk")
@@ -44,9 +44,9 @@ func _ready() -> void:
 	hurtbox.collision_mask = 0
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(20, 40)
+	rect.size = Vector2(14, 28)
 	shape.shape = rect
-	shape.position = Vector2(0, -20)
+	shape.position = Vector2(0, -16)
 	hurtbox.add_child(shape)
 	add_child(hurtbox)
 
