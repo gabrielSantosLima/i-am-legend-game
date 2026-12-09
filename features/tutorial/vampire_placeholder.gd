@@ -7,12 +7,14 @@ const ATTACK_RANGE := 14.0
 const ATTACK_COOLDOWN := 1.2
 const AGGRO_RANGE := 110.0
 const CHASE_SPEED := 34.0
+const GENERATOR_DAMAGE := 5.0
 
 @export var speed := 26.0
 @export var max_health := 30.0
 
 var player: Node2D
 var barricade: Area2D
+var generator: Area2D
 
 var health := 30.0
 var _sprite: AnimatedSprite2D
@@ -21,9 +23,10 @@ var _stun := 0.0
 var _cooldown := 0.0
 
 
-func setup(target_player: Node2D, target_barricade: Area2D) -> void:
+func setup(target_player: Node2D, target_barricade: Area2D, target_generator: Area2D) -> void:
 	player = target_player
 	barricade = target_barricade
+	generator = target_generator
 
 
 func _ready() -> void:
@@ -62,18 +65,24 @@ func _physics_process(delta: float) -> void:
 		barricade != null and is_instance_valid(barricade) and barricade.is_up()
 	)
 	var player_valid := player != null and is_instance_valid(player)
+	var generator_valid := generator != null and is_instance_valid(generator)
 	var chasing := (
 		player_valid
 		and (not barricade_up or absf(player.global_position.x - position.x) < AGGRO_RANGE)
 	)
-	var target_x := position.x
+	var target: Node = null
 	if chasing:
-		target_x = player.global_position.x
+		target = player
 	elif barricade_up:
-		target_x = barricade.global_position.x + 30.0
+		target = barricade
+	elif generator_valid:
+		target = generator
 	elif player_valid:
-		target_x = player.global_position.x
+		target = player
 
+	var target_x := position.x
+	if target != null:
+		target_x = target.global_position.x + (30.0 if target == barricade else 0.0)
 	var dx := target_x - position.x
 	if absf(dx) > ATTACK_RANGE:
 		position.x += signf(dx) * (CHASE_SPEED if chasing else speed) * delta
@@ -83,11 +92,16 @@ func _physics_process(delta: float) -> void:
 		_sprite.play("attack")
 		if _cooldown <= 0.0:
 			_cooldown = ATTACK_COOLDOWN
-			if chasing or not barricade_up:
-				if player_valid and player.has_method("take_damage"):
-					player.take_damage(8)
-			else:
-				barricade.take_damage(6.0)
+			_strike(target)
+
+
+func _strike(target: Node) -> void:
+	if target == barricade:
+		barricade.take_damage(6.0)
+	elif target == generator:
+		generator.take_damage(GENERATOR_DAMAGE)
+	elif target == player and player.has_method("take_damage"):
+		player.take_damage(8)
 
 
 func take_hit(amount: int) -> void:

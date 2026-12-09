@@ -23,6 +23,7 @@ var _horde_spawned := false
 var _night := false
 var _wave_timer := 0.0
 var _night_seconds := 0.0
+var _generator: Area2D
 var _power_timer := 0.0
 var _barricades: Array[Area2D] = []
 
@@ -284,10 +285,11 @@ func _create_door(
 
 
 func _create_generator(position: Vector2) -> void:
-	var generator := Area2D.new()
-	generator.set_script(GENERATOR_SCRIPT)
-	generator.position = position
-	add_child(generator)
+	_generator = Area2D.new()
+	_generator.set_script(GENERATOR_SCRIPT)
+	_generator.position = position
+	_generator.destroyed.connect(_on_generator_destroyed)
+	add_child(_generator)
 
 
 func _on_resource_changed(resource_id: String, amount: int) -> void:
@@ -442,12 +444,19 @@ func _spawn_enemy(x: float) -> void:
 	var enemy := ENEMY_SCENE.instantiate()
 	enemy.position = Vector2(x, GROUND_Y)
 	var target_barricade: Area2D = _barricades[randi_range(0, _barricades.size() - 1)]
-	enemy.setup($Player, target_barricade)
+	enemy.setup($Player, target_barricade, _generator)
 	_enemies.add_child(enemy)
 
 
 func _on_ability_unlocked(research_id: String) -> void:
 	Events.objective_changed.emit("%s unlocked. Use the number keys." % research_id.capitalize())
+
+
+func _on_generator_destroyed() -> void:
+	GameClock.stop()
+	Events.objective_changed.emit("The generator is destroyed. The house is lost.")
+	await get_tree().create_timer(3.0).timeout
+	Router.goto(MAIN_MENU_SCENE)
 
 
 func _on_player_died() -> void:

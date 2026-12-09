@@ -12,6 +12,7 @@ const MUSIC := {
 }
 const EFFECTS := {
 	"burst": preload("res://assets/audio/sfx_burst.ogg"),
+	"generator_hit": preload("res://assets/audio/sfx_generator_hit.ogg"),
 	"dawn": preload("res://assets/audio/sfx_dawn.ogg"),
 	"hit": preload("res://assets/audio/sfx_hit.ogg"),
 	"night": preload("res://assets/audio/sfx_night.ogg"),
