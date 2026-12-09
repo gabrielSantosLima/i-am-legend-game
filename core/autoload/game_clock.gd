@@ -2,7 +2,7 @@ extends Node
 ## Drives one day/night cycle. Time rules live in DayCycle; this node owns the
 ## real-time tick, pause behavior and the signals other systems listen to.
 
-const DEFAULT_DAY_SECONDS := 300.0
+const DEFAULT_DAY_SECONDS := 150.0
 const DEFAULT_NIGHT_SECONDS := 360.0
 
 var cycle: DayCycle

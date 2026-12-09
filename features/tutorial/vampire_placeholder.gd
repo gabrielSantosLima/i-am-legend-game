@@ -5,6 +5,8 @@ const ASSET_DIR := "res://assets/characters/vampire/"
 const ANIMATIONS := {"idle": 4, "walk": 4, "attack": 4, "burn": 4}
 const ATTACK_RANGE := 14.0
 const ATTACK_COOLDOWN := 1.2
+const AGGRO_RANGE := 110.0
+const CHASE_SPEED := 34.0
 
 @export var speed := 26.0
 @export var max_health := 30.0
@@ -59,25 +61,33 @@ func _physics_process(delta: float) -> void:
 	var barricade_up: bool = (
 		barricade != null and is_instance_valid(barricade) and barricade.is_up()
 	)
+	var player_valid := player != null and is_instance_valid(player)
+	var chasing := (
+		player_valid
+		and (not barricade_up or absf(player.global_position.x - position.x) < AGGRO_RANGE)
+	)
 	var target_x := position.x
-	if barricade_up:
+	if chasing:
+		target_x = player.global_position.x
+	elif barricade_up:
 		target_x = barricade.global_position.x + 30.0
-	elif player != null and is_instance_valid(player):
+	elif player_valid:
 		target_x = player.global_position.x
 
 	var dx := target_x - position.x
 	if absf(dx) > ATTACK_RANGE:
-		position.x += signf(dx) * speed * delta
+		position.x += signf(dx) * (CHASE_SPEED if chasing else speed) * delta
 		_sprite.flip_h = dx < 0.0
 		_sprite.play("walk")
 	else:
 		_sprite.play("attack")
 		if _cooldown <= 0.0:
 			_cooldown = ATTACK_COOLDOWN
-			if barricade_up:
+			if chasing or not barricade_up:
+				if player_valid and player.has_method("take_damage"):
+					player.take_damage(8)
+			else:
 				barricade.take_damage(6.0)
-			elif player != null and is_instance_valid(player) and player.has_method("take_damage"):
-				player.take_damage(8)
 
 
 func take_hit(amount: int) -> void:

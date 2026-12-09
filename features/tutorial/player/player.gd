@@ -151,6 +151,7 @@ func _set_highlight(target: Node, on: bool) -> void:
 
 func _attack() -> void:
 	_play_one_shot("attack")
+	_attack_area.position.x = -18.0 if _sprite.flip_h else 18.0
 	AudioManager.play_effect("swing")
 	await get_tree().create_timer(0.12).timeout
 	for area: Area2D in _attack_area.get_overlapping_areas():

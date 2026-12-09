@@ -15,11 +15,14 @@ const ENDING_SCENE := "res://features/ending/ending.tscn"
 
 const WORLD_WIDTH := 2400.0
 const GROUND_Y := 300.0
+const MAX_ENEMIES := 20
+const WAVE_X := [1300.0, 1450.0, 1340.0, 1500.0, 1290.0, 1420.0]
 
 var _stage := Stage.GATHER
 var _horde_spawned := false
 var _night := false
 var _wave_timer := 0.0
+var _night_seconds := 0.0
 var _power_timer := 0.0
 var _barricades: Array[Area2D] = []
 
@@ -309,6 +312,7 @@ func _on_phase_changed(phase: int) -> void:
 			return
 		_night = true
 		_wave_timer = 0.0
+		_night_seconds = 0.0
 		Events.objective_changed.emit("Survive until 4:00.")
 		_tween_ambient(Color(0.38, 0.42, 0.56), 2.0)
 		if float(GameState.get_flag("generator_time", 0.0)) <= 0.0:
@@ -411,7 +415,8 @@ func _process(delta: float) -> void:
 			for barricade: Area2D in _barricades:
 				barricade.take_damage(2.0)
 	_wave_timer += delta
-	if _wave_timer >= 20.0:
+	_night_seconds += delta
+	if _wave_timer >= _wave_interval():
 		_wave_timer = 0.0
 		_spawn_wave()
 
@@ -421,11 +426,16 @@ func _spawn_horde() -> void:
 		_spawn_enemy(x)
 
 
+func _wave_interval() -> float:
+	return maxf(8.0, 20.0 - _night_seconds / 30.0)
+
+
 func _spawn_wave() -> void:
-	if _enemies.get_child_count() >= 12:
+	if _enemies.get_child_count() >= MAX_ENEMIES:
 		return
-	for x in [1300.0, 1450.0]:
-		_spawn_enemy(x)
+	var count := mini(2 + int(_night_seconds / 60.0), WAVE_X.size())
+	for index in range(count):
+		_spawn_enemy(WAVE_X[index])
 
 
 func _spawn_enemy(x: float) -> void:
