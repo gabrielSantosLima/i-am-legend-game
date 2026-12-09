@@ -9,6 +9,7 @@ const RUN_SPEED := 150.0
 const JUMP_VELOCITY := -300.0
 const GRAVITY := 900.0
 const ATTACK_DAMAGE := 15
+const STEP_INTERVAL := 0.38
 const OUTLINE_SHADER := preload("res://features/tutorial/interact_outline.gdshader")
 
 const ANIMATIONS := {
@@ -45,6 +46,7 @@ var _one_shot := false
 var _last_prompt := ""
 var _highlighted: Node
 var _repair_target: Area2D
+var _step_timer := 0.0
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
 @onready var _sensor: Area2D = $InteractionSensor
@@ -63,6 +65,13 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
 	var speed := RUN_SPEED if Input.is_action_pressed("run") else WALK_SPEED
 	velocity.x = direction * speed
+	if is_on_floor() and absf(velocity.x) > 1.0:
+		_step_timer -= delta
+		if _step_timer <= 0.0:
+			_step_timer = STEP_INTERVAL
+			AudioManager.play_footstep()
+	else:
+		_step_timer = 0.0
 
 	if not is_on_floor():
 		velocity.y += GRAVITY * delta
@@ -142,6 +151,7 @@ func _set_highlight(target: Node, on: bool) -> void:
 
 func _attack() -> void:
 	_play_one_shot("attack")
+	AudioManager.play_effect("swing")
 	await get_tree().create_timer(0.12).timeout
 	for area: Area2D in _attack_area.get_overlapping_areas():
 		var target := area.get_parent()
@@ -154,6 +164,7 @@ func _use_ability(ability: String) -> void:
 		return
 	if _cooldowns[ability] > 0.0:
 		return
+	AudioManager.play_effect("burst")
 	var radius := 220.0 if ability == "cross" else (160.0 if ability == "garlic" else 240.0)
 	if ability == "cross":
 		_cooldowns[ability] = 15.0

@@ -84,6 +84,7 @@ func take_hit(amount: int) -> void:
 	if _burning:
 		return
 	health -= amount
+	AudioManager.play_effect("hit")
 	modulate = Color(1.0, 0.4, 0.4)
 	if health <= 0.0:
 		burn()

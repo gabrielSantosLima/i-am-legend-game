@@ -54,6 +54,7 @@ func _physics_process(delta: float) -> void:
 func _attack(enemy: Node) -> void:
 	if enemy.has_method("take_hit"):
 		enemy.take_hit(6 if kind == "dog" else 8)
+		AudioManager.play_effect("hit")
 	if kind == "ruth":
 		enemy.position.x += signf(enemy.position.x - position.x) * 28.0
 
