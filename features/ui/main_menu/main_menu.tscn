@@ -80,7 +80,7 @@ text = "Quit"
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.48, 0.55, 1)
 theme_override_font_sizes/font_size = 10
-text = "City backdrop: Quantiset (CC0) · Font: VT323 (OFL) · All other art: original project work"
+text = "Characters: CraftPix, GandalfHardcore, DadddyDarko, Estudio Rocaña · City: Quantiset (CC0) · Font: VT323 (OFL)"
 horizontal_alignment = 1
 autowrap_mode = 3
 

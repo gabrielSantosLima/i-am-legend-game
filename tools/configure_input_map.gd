@@ -7,7 +7,7 @@ const ACTIONS := {
 	"move_right": [KEY_D, KEY_RIGHT],
 	"run": [KEY_SHIFT],
 	"jump": [KEY_SPACE],
-	"interact": [KEY_E],
+	"interact": [KEY_E, KEY_W],
 	"repair": [KEY_F],
 	"ability_cross": [KEY_1],
 	"ability_garlic": [KEY_2],

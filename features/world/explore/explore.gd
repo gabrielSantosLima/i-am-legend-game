@@ -3,18 +3,39 @@ extends Node2D
 
 const PICKUP_SCRIPT := preload("res://features/tutorial/wood_pickup.gd")
 const DOOR_SCRIPT := preload("res://features/world/explore/return_door.gd")
+const ENTRANCE_SCRIPT := preload("res://features/world/explore/entrance_door.gd")
 const GROUND_Y := 300.0
 
 const REGIONS := {
+	"market_street":
+	{
+		"width": 1280.0,
+		"height": 360.0,
+		"title": "Inglewood Market",
+		"objective": "Search the market for supplies.",
+		"back": "res://features/tutorial/tutorial.tscn",
+		"next": "res://features/world/explore/library_street.tscn",
+		"next_prompt": "E  Follow the road to the library",
+	},
+	"library_street":
+	{
+		"width": 1280.0,
+		"height": 360.0,
+		"title": "Los Angeles Public Library",
+		"objective": "The library is locked. Study the key first.",
+		"back": "res://features/world/explore/market_street.tscn",
+		"next": "res://features/world/explore/pit.tscn",
+		"next_prompt": "E  Follow the road to the great pit",
+	},
 	"market":
 	{
 		"width": 1280.0,
 		"height": 360.0,
 		"title": "Market",
 		"objective": "Search the market for supplies.",
-		"back": "res://features/tutorial/tutorial.tscn",
-		"next": "res://features/world/explore/library.tscn",
-		"next_prompt": "E  Follow the road to the library",
+		"back": "res://features/world/explore/market_street.tscn",
+		"next": "",
+		"next_prompt": "",
 	},
 	"library":
 	{
@@ -22,17 +43,17 @@ const REGIONS := {
 		"height": 360.0,
 		"title": "Library",
 		"objective": "Find the records about the outbreak.",
-		"back": "res://features/world/explore/market.tscn",
-		"next": "res://features/world/explore/hill.tscn",
-		"next_prompt": "E  Climb the hill",
+		"back": "res://features/world/explore/library_street.tscn",
+		"next": "",
+		"next_prompt": "",
 	},
 	"hill":
 	{
 		"width": 1840.0,
 		"height": 720.0,
-		"title": "The Hill",
-		"objective": "Climb to the crater.",
-		"back": "res://features/world/explore/library.tscn",
+		"title": "The Great Pit",
+		"objective": "Climb to the pit.",
+		"back": "res://features/world/explore/library_street.tscn",
 		"next": "",
 		"next_prompt": "",
 	},
@@ -41,10 +62,12 @@ const REGIONS := {
 @export var kind := "market"
 
 var _region: Dictionary
+var _ground_y := GROUND_Y
 
 
 func _ready() -> void:
 	_region = REGIONS.get(kind, REGIONS["market"])
+	_ground_y = float(_region.get("ground_y", _ground_y))
 	_build_background()
 	_build_props()
 	_build_pickups()
@@ -71,7 +94,7 @@ func _place_player() -> void:
 	if kind == "hill":
 		player.position = Vector2(spawn_x, _ground_at(spawn_x) - 4.0)
 	else:
-		player.position = Vector2(spawn_x, GROUND_Y - 4.0)
+		player.position = Vector2(spawn_x, _ground_y - 4.0)
 	GameState.set_flag("region_entry", "left")
 	var camera: Camera2D = player.get_node("Camera2D")
 	camera.limit_left = 0
@@ -105,7 +128,13 @@ func _show_title() -> void:
 
 
 func _build_background() -> void:
-	if kind == "market":
+	if kind == "market_street":
+		_add_sprite("res://assets/environment/street/city2_pale.png", Vector2(0, 0), -30)
+		_add_sprite("res://assets/environment/street/city2_pale.png", Vector2(640, 0), -30)
+	elif kind == "library_street":
+		_add_sprite("res://assets/environment/street/city3_pale.png", Vector2(0, 0), -30)
+		_add_sprite("res://assets/environment/street/city3_pale.png", Vector2(640, 0), -30)
+	elif kind == "market":
 		_add_tile(
 			"res://assets/environment/tiles/tile_market_wall_01.png",
 			Rect2(0, 40, world_width(), 260)
@@ -135,45 +164,81 @@ func _build_background() -> void:
 		)
 		_add_sprite("res://assets/environment/openings/window_wood.png", Vector2(520, 110), -12)
 	else:
-		_add_tile(
-			"res://assets/environment/street/sky_day.png",
-			Rect2(0, 0, world_width(), world_height()),
-			-30
-		)
-		_add_tile(
-			"res://assets/environment/street/treeline.png", Rect2(0, 250, world_width(), 180), -22
-		)
+		_add_sprite("res://assets/environment/street/pit_abandoned.png", Vector2(0, 0), -30)
+		_add_sprite("res://assets/environment/street/pit_abandoned.png", Vector2(640, 0), -30)
+		_add_sprite("res://assets/environment/street/pit_abandoned.png", Vector2(1280, 0), -30)
 
 
 func _build_props() -> void:
-	if kind == "market":
+	if kind == "market_street":
+		pass
+	elif kind == "library_street":
+		_add_prop("res://assets/environment/street/dead_tree.png", 200, _ground_y, -8, 1.5)
+		_add_prop("res://assets/environment/street/car_burnt.png", 1040, _ground_y, -7, 2.0)
+	elif kind == "market":
 		for x in [220.0, 330.0, 440.0, 820.0, 930.0, 1040.0]:
-			_add_prop("res://assets/environment/props/market_shelf.png", x, GROUND_Y, -5, 1.5)
+			_add_prop("res://assets/environment/props/market_shelf.png", x, _ground_y, -5, 1.5)
 		for x in [280.0, 880.0, 1060.0]:
-			_add_prop("res://assets/environment/props/market_awning.png", x, GROUND_Y - 76, -6, 1.5)
-			_add_prop("res://assets/environment/props/market_sign.png", x + 24, GROUND_Y - 100, -6)
-		_add_prop("res://assets/environment/props/market_counter.png", 140, GROUND_Y, -5, 1.5)
-		_add_prop("res://assets/environment/props/market_goods.png", 196, GROUND_Y - 24, -4)
-		_add_prop("res://assets/environment/props/register.png", 210, GROUND_Y - 24, -4)
-		_add_prop("res://assets/environment/props/cart.png", 560, GROUND_Y, -5, 1.5)
-		_add_prop("res://assets/environment/props/crate_stack.png", 660, GROUND_Y, -5, 1.5)
-		_add_prop("res://assets/environment/props/crate_stack.png", 1160, GROUND_Y, -5, 1.5)
+			_add_prop(
+				"res://assets/environment/props/market_awning.png", x, _ground_y - 76, -6, 1.5
+			)
+			_add_prop("res://assets/environment/props/market_sign.png", x + 24, _ground_y - 100, -6)
+		_add_prop("res://assets/environment/props/market_counter.png", 140, _ground_y, -5, 1.5)
+		_add_prop("res://assets/environment/props/market_goods.png", 196, _ground_y - 24, -4)
+		_add_prop("res://assets/environment/props/register.png", 210, _ground_y - 24, -4)
+		_add_prop("res://assets/environment/props/cart.png", 560, _ground_y, -5, 1.5)
+		_add_prop("res://assets/environment/props/crate_stack.png", 660, _ground_y, -5, 1.5)
+		_add_prop("res://assets/environment/props/crate_stack.png", 1160, _ground_y, -5, 1.5)
 		_add_prop("res://assets/environment/props/market_sign.png", 760, 120, -4)
 		_add_light(Vector2(400, 180), Color(1.0, 0.78, 0.5), 2.2, 0.8)
 		_add_light(Vector2(1000, 180), Color(1.0, 0.78, 0.5), 2.2, 0.8)
 	elif kind == "library":
 		for x in [120.0, 200.0, 280.0, 360.0, 700.0, 780.0]:
-			_add_prop("res://assets/environment/props/bookshelf.png", x, GROUND_Y, -5, 2.0)
+			_add_prop("res://assets/environment/props/bookshelf.png", x, _ground_y, -5, 2.0)
 		_add_prop("res://assets/environment/props/poster.png", 520, 150, -6)
 		_add_prop("res://assets/environment/props/clock.png", 600, 140, -6)
-		_add_prop("res://assets/environment/props/catalog.png", 860, GROUND_Y, -5)
-		_add_prop("res://assets/environment/props/library_table.png", 480, GROUND_Y, -5, 1.5)
-		_add_prop("res://assets/environment/props/catalog.png", 400, GROUND_Y - 2, -5)
-		_add_prop("res://assets/environment/props/newspaper.png", 260, GROUND_Y - 8, -5)
-		_add_prop("res://assets/environment/props/ladder.png", 600, GROUND_Y, -5, 2.0)
+		_add_prop("res://assets/environment/props/catalog.png", 860, _ground_y, -5)
+		_add_prop("res://assets/environment/props/library_table.png", 480, _ground_y, -5, 1.5)
+		_add_prop("res://assets/environment/props/catalog.png", 400, _ground_y - 2, -5)
+		_add_prop("res://assets/environment/props/newspaper.png", 260, _ground_y - 8, -5)
+		_add_prop("res://assets/environment/props/ladder.png", 600, _ground_y, -5, 2.0)
 		_add_light(Vector2(300, 160), Color(1.0, 0.8, 0.55), 2.4, 0.9)
 	else:
 		_build_hill()
+	_build_entrance_visuals()
+
+
+func _build_entrance_visuals() -> void:
+	if kind == "market_street":
+		_add_tile(
+			"res://assets/environment/tiles/tile_street_sidewalk_01.png",
+			Rect2(0, _ground_y, world_width(), 16),
+			-5
+		)
+		_add_prop("res://assets/environment/openings/door_wood.png", 624, _ground_y, -4, 1.0)
+		_add_world_label("MARKET", Vector2(612, 218), 12)
+		_add_entrance(
+			Vector2(640, _ground_y),
+			"W  Enter the market",
+			"res://features/world/explore/market.tscn"
+		)
+		_add_prop("res://assets/environment/props/market_awning.png", 560, _ground_y - 70, -5, 1.0)
+		_add_rect(Vector2(556, 230), Vector2(4, 70), Color("3d2a1c"), -4)
+		_add_rect(Vector2(620, 230), Vector2(4, 70), Color("3d2a1c"), -4)
+	elif kind == "library_street":
+		_add_tile(
+			"res://assets/environment/tiles/tile_street_sidewalk_01.png",
+			Rect2(0, _ground_y, world_width(), 16),
+			-5
+		)
+		_add_prop("res://assets/environment/openings/door_wood.png", 624, _ground_y, -4, 1.0)
+		_add_world_label("LIBRARY", Vector2(600, 218), 12)
+		_add_entrance(
+			Vector2(640, _ground_y),
+			"W  Enter the library",
+			"res://features/world/explore/library.tscn",
+			true
+		)
 
 
 func _build_hill() -> void:
@@ -204,6 +269,7 @@ func _build_hill() -> void:
 	add_child(lip)
 	for x in [1600.0, 1700.0]:
 		_add_prop("res://assets/environment/props/bones.png", x + 40, 440, -7)
+		_add_prop("res://assets/environment/props/bone_pile.png", x + 40, 440, -7, 1.0)
 	for x in [260.0, 760.0, 1180.0]:
 		_add_prop("res://assets/environment/street/dead_tree.png", x, _ground_at(x), -8, 2.0)
 	_build_crater_trigger()
@@ -257,7 +323,7 @@ func _on_crater_reached(_body: Node2D) -> void:
 
 func _ground_at(x: float) -> float:
 	if kind != "hill":
-		return GROUND_Y
+		return _ground_y
 	var floor := 680.0
 	for step in [340.0, 680.0, 1020.0, 1360.0, 1700.0, 1800.0]:
 		if x >= step:
@@ -266,27 +332,38 @@ func _ground_at(x: float) -> float:
 
 
 func _build_pickups() -> void:
-	if kind == "market":
+	if kind == "market_street":
 		_create_pickup(
-			Vector2(300, GROUND_Y), "wood", 4, "res://assets/environment/props/wood_pile.png"
+			Vector2(300, _ground_y), "wood", 4, "res://assets/environment/props/wood_pile.png"
 		)
 		_create_pickup(
-			Vector2(470, GROUND_Y), "fuel", 2, "res://assets/environment/props/fuel_can.png"
+			Vector2(500, _ground_y), "fuel", 2, "res://assets/environment/props/fuel_can.png"
 		)
-		_create_pickup(Vector2(700, GROUND_Y), "stone", 4, "res://assets/ui/icons/icon_stone.png")
-		_create_pickup(Vector2(1120, GROUND_Y), "iron", 3, "res://assets/ui/icons/icon_iron.png")
+		_create_pickup(Vector2(900, _ground_y), "stone", 4, "res://assets/ui/icons/icon_stone.png")
+	elif kind == "library_street":
+		_create_pickup(
+			Vector2(900, _ground_y), "fuel", 1, "res://assets/environment/props/fuel_can.png"
+		)
+	elif kind == "market":
+		_create_pickup(
+			Vector2(300, _ground_y), "wood", 4, "res://assets/environment/props/wood_pile.png"
+		)
+		_create_pickup(
+			Vector2(470, _ground_y), "fuel", 2, "res://assets/environment/props/fuel_can.png"
+		)
+		_create_pickup(Vector2(700, _ground_y), "stone", 4, "res://assets/ui/icons/icon_stone.png")
+		_create_pickup(Vector2(1120, _ground_y), "iron", 3, "res://assets/ui/icons/icon_iron.png")
 	elif kind == "library":
-		_create_pickup(Vector2(250, GROUND_Y), "book", 1, "res://assets/ui/icons/icon_book.png")
-		_create_pickup(Vector2(430, GROUND_Y), "book", 1, "res://assets/ui/icons/icon_book.png")
+		_create_pickup(Vector2(250, _ground_y), "book", 1, "res://assets/ui/icons/icon_book.png")
+		_create_pickup(Vector2(430, _ground_y), "book", 1, "res://assets/ui/icons/icon_book.png")
 		_create_pickup(
-			Vector2(760, GROUND_Y), "fuel", 1, "res://assets/environment/props/fuel_can.png"
+			Vector2(760, _ground_y), "fuel", 1, "res://assets/environment/props/fuel_can.png"
 		)
 
 
 func _build_exits() -> void:
-	_add_door(
-		Vector2(40, _exit_ground(40)), "E  Go back", "res://features/tutorial/tutorial.tscn", true
-	)
+	var back := String(_region["back"])
+	_add_door(Vector2(40, _exit_ground(40)), "E  Go back", back, true)
 	var next := String(_region["next"])
 	if next != "":
 		var x := world_width() - 48.0
@@ -296,7 +373,7 @@ func _build_exits() -> void:
 func _exit_ground(x: float) -> float:
 	if kind == "hill":
 		return _ground_at(x)
-	return GROUND_Y
+	return _ground_y
 
 
 func _add_door(position: Vector2, prompt: String, target: String, back: bool = false) -> void:
@@ -309,11 +386,42 @@ func _add_door(position: Vector2, prompt: String, target: String, back: bool = f
 	add_child(door)
 
 
+func _add_entrance(
+	position: Vector2, prompt: String, target: String, requires_key: bool = false
+) -> void:
+	var door := Area2D.new()
+	door.set_script(ENTRANCE_SCRIPT)
+	door.position = position
+	door.prompt = prompt
+	door.target_scene = target
+	door.requires_key = requires_key
+	add_child(door)
+
+
+func _add_rect(position: Vector2, size: Vector2, color: Color, z: int = 0) -> void:
+	var rect := ColorRect.new()
+	rect.position = position
+	rect.size = size
+	rect.color = color
+	rect.z_index = z
+	add_child(rect)
+
+
+func _add_world_label(text: String, position: Vector2, size: int = 10) -> void:
+	var label := Label.new()
+	label.text = text
+	label.position = position
+	label.z_index = -4
+	label.add_theme_font_size_override("font_size", size)
+	label.add_theme_color_override("font_color", Color("efc9a3"))
+	add_child(label)
+
+
 func _build_bounds() -> void:
 	_add_collision(Rect2(-20, 0, 20, world_height()))
 	_add_collision(Rect2(world_width(), 0, 20, world_height()))
 	if kind != "hill":
-		_add_collision(Rect2(0, GROUND_Y, world_width(), 60))
+		_add_collision(Rect2(0, _ground_y, world_width(), 60))
 	_add_occluder(Rect2(-20, 0, 20, world_height()))
 	_add_occluder(Rect2(world_width(), 0, 20, world_height()))
 

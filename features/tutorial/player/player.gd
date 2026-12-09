@@ -11,16 +11,16 @@ const GRAVITY := 900.0
 const ATTACK_DAMAGE := 15
 
 const ANIMATIONS := {
-	"idle": 2,
-	"walk": 4,
-	"run": 4,
-	"jump": 1,
-	"fall": 1,
+	"idle": 6,
+	"walk": 8,
+	"run": 8,
+	"jump": 8,
+	"fall": 8,
 	"interact": 2,
-	"repair": 2,
-	"attack": 2,
-	"hurt": 1,
-	"death": 1,
+	"repair": 3,
+	"attack": 5,
+	"hurt": 3,
+	"death": 4,
 }
 const SPEEDS := {
 	"idle": 8.0,

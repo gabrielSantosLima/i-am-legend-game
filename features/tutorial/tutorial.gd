@@ -79,14 +79,14 @@ func _build_world() -> void:
 	background.z_index = -20
 	add_child(background)
 
-	_add_sprite("res://assets/environment/scenes/forest_day.png", Vector2(760, 0), -20)
-	_add_sprite("res://assets/environment/scenes/forest_day.png", Vector2(1400, 0), -20)
-	_add_sprite("res://assets/environment/scenes/forest_day.png", Vector2(2040, 0), -20)
+	_add_sprite("res://assets/environment/street/city1_pale.png", Vector2(760, 0), -20)
+	_add_sprite("res://assets/environment/street/city1_pale.png", Vector2(1400, 0), -20)
+	_add_sprite("res://assets/environment/street/city1_pale.png", Vector2(2040, 0), -20)
 	_add_tile("res://assets/environment/tiles/tile_house_wall_02.png", Rect2(0, 60, 760, 240))
 	_add_tile("res://assets/environment/tiles/tile_house_floor_01.png", Rect2(0, 300, 760, 60))
 	_add_tile("res://assets/environment/tiles/tile_house_ceiling_01.png", Rect2(0, 0, 760, 60))
 	_add_tile(
-		"res://assets/environment/tiles/tile_street_sidewalk_01.png", Rect2(760, 300, 840, 60)
+		"res://assets/environment/tiles/tile_street_sidewalk_01.png", Rect2(760, 292, 1640, 68)
 	)
 	_add_tile("res://assets/environment/tiles/tile_house_wall_01.png", Rect2(760, 60, 40, 140))
 
@@ -105,26 +105,26 @@ func _build_world() -> void:
 		add_child(frame)
 
 	_add_prop("res://assets/environment/house/facade.png", 800, 300, -12, 2.0)
-	_add_prop("res://assets/environment/house/fence.png", 940, 300, -8)
-	_add_prop("res://assets/environment/house/fence.png", 972, 300, -8)
-	_add_prop("res://assets/environment/street/street_lamp.png", 1010, 300, -8, 2.0)
-	_add_prop("res://assets/environment/street/sign.png", 1060, 300, -7)
+	_add_prop("res://assets/environment/house/fence.png", 960, 300, -8)
+	_add_prop("res://assets/environment/house/fence.png", 992, 300, -8)
+	_add_prop("res://assets/environment/street/street_lamp.png", 1080, 300, -8, 2.0)
+	_add_prop("res://assets/environment/street/sign.png", 1120, 300, -7)
 	_add_prop("res://assets/environment/street/car_burnt.png", 1120, 300, -7, 2.0)
 	_add_prop("res://assets/environment/street/debris_01.png", 1270, 300, -7)
 	_add_prop("res://assets/environment/street/bush_dead.png", 1310, 300, -7)
 	_add_prop("res://assets/environment/street/burnt_house.png", 1380, 300, -12, 2.0)
-	_add_prop("res://assets/environment/street/dead_tree.png", 1620, 300, -8, 2.0)
+	_add_prop("res://assets/environment/street/dead_tree.png", 1620, 300, -8, 1.5)
 	_add_prop("res://assets/environment/street/street_lamp.png", 1700, 300, -8, 2.0)
 	_add_prop("res://assets/environment/street/car_burnt.png", 1780, 300, -7, 2.0)
 	_add_prop("res://assets/environment/street/bush_dead.png", 1930, 300, -7)
 	_add_prop("res://assets/environment/street/burnt_house.png", 2000, 300, -12, 2.0)
-	_add_prop("res://assets/environment/street/dead_tree.png", 2220, 300, -8, 2.0)
+	_add_prop("res://assets/environment/street/dead_tree.png", 2220, 300, -8, 1.5)
 	_add_prop("res://assets/environment/house/fence.png", 2300, 300, -8)
 	_add_prop("res://assets/environment/street/sign.png", 2340, 300, -7)
 	_create_door(
 		Vector2(WORLD_WIDTH - 40, 300),
 		"E  Follow the road to the market",
-		"res://features/world/explore/market.tscn"
+		"res://features/world/explore/market_street.tscn"
 	)
 
 	_add_prop("res://assets/environment/props/sofa.png", 40, 300, -5)
@@ -342,7 +342,7 @@ func _spawn_ally(kind: String) -> void:
 	ally.kind = kind
 	ally.setup($Player)
 	add_child(ally)
-	ally.position = Vector2(180, 300)
+	ally.position = $Player.position + Vector2(40, 0)
 
 
 func _spawn_offer(position: Vector2, kind: String) -> void:
