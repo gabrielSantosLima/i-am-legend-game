@@ -4,6 +4,7 @@ extends CanvasLayer
 const TEXT := Color("c9ced6")
 const ACCENT := Color("efc9a3")
 const DIM := Color("93b4c4")
+const BORDER := Color("4a4f5c")
 const SLOT := Color("151a24")
 
 const QUICK_SLOTS := ["wood", "stakes"]
