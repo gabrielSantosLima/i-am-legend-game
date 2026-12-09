@@ -8,6 +8,7 @@ var _target := NAN
 
 
 func _ready() -> void:
+	position = Vector2(0, -78)
 	z_index = 5
 	Events.objective_target_changed.connect(_on_target_changed)
 
