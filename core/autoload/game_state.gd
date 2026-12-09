@@ -83,6 +83,14 @@ func get_flag(flag_id: String, default_value: Variant = false) -> Variant:
 	return flags.get(flag_id, default_value)
 
 
+func remember_exit_x(scene_path: String, x: float) -> void:
+	set_flag("exit_x:" + scene_path, x)
+
+
+func exit_x(scene_path: String) -> float:
+	return float(get_flag("exit_x:" + scene_path, -1.0))
+
+
 func snapshot() -> Dictionary:
 	return {
 		"version": SAVE_VERSION,

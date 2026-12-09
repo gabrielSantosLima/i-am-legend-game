@@ -59,6 +59,11 @@ func _ready() -> void:
 	_create_pickup(Vector2(2250.0, 300), "iron", 4, "res://assets/ui/icons/icon_iron.png")
 	_create_pickup(Vector2(2320.0, 300), "fuel", 2, "res://assets/environment/props/fuel_can.png")
 	$Player.died.connect(_on_player_died)
+	if GameState.get_flag("region_entry", "left") == "right":
+		var exit_x := GameState.exit_x(scene_file_path)
+		if exit_x >= 0.0:
+			$Player.position.x = exit_x
+	GameState.set_flag("region_entry", "left")
 	Events.phase_changed.connect(_on_phase_changed)
 	Events.night_survived.connect(_on_night_survived)
 	Events.resource_changed.connect(_on_resource_changed)

@@ -1,10 +1,11 @@
 extends Node2D
-## Explorable region: market, library or the hill that leads to the crater.
+## Explorable region: market, library or the cliff edge of the great pit.
 
 const PICKUP_SCRIPT := preload("res://features/tutorial/wood_pickup.gd")
 const DOOR_SCRIPT := preload("res://features/world/explore/return_door.gd")
 const ENTRANCE_SCRIPT := preload("res://features/world/explore/entrance_door.gd")
 const GROUND_Y := 300.0
+const HILL_EDGE_X := 1180.0
 
 const REGIONS := {
 	"market_street":
@@ -24,7 +25,7 @@ const REGIONS := {
 		"title": "Los Angeles Public Library",
 		"objective": "The library is locked. Study the key first.",
 		"back": "res://features/world/explore/market_street.tscn",
-		"next": "res://features/world/explore/pit.tscn",
+		"next": "res://features/world/explore/hill.tscn",
 		"next_prompt": "E  Follow the road to the great pit",
 	},
 	"market":
@@ -52,7 +53,7 @@ const REGIONS := {
 		"width": 1840.0,
 		"height": 720.0,
 		"title": "The Great Pit",
-		"objective": "Climb to the pit.",
+		"objective": "The pit is full of the dead. They were here before the plague.",
 		"back": "res://features/world/explore/library_street.tscn",
 		"next": "",
 		"next_prompt": "",
@@ -93,10 +94,10 @@ func _place_player() -> void:
 	var spawn_x := world_width() - 140.0 if from_right else 140.0
 	if kind == "market" or kind == "library":
 		spawn_x = 80.0
-	if kind == "hill":
-		player.position = Vector2(spawn_x, _ground_at(spawn_x) - 4.0)
-	else:
-		player.position = Vector2(spawn_x, _ground_y - 4.0)
+	var exit_x := GameState.exit_x(scene_file_path)
+	if from_right and exit_x >= 0.0:
+		spawn_x = exit_x
+	player.position = Vector2(spawn_x, _ground_y - 4.0)
 	GameState.set_flag("region_entry", "left")
 	var camera: Camera2D = player.get_node("Camera2D")
 	camera.limit_left = 0
@@ -230,7 +231,6 @@ func _build_entrance_visuals() -> void:
 			Rect2(0, _ground_y, world_width(), 16),
 			-5
 		)
-		_add_prop("res://assets/environment/openings/door_wood.png", 624, _ground_y, -4, 1.0)
 		_add_world_label("MARKET", Vector2(612, 218), 12)
 		_add_entrance(
 			Vector2(640, _ground_y),
@@ -246,7 +246,6 @@ func _build_entrance_visuals() -> void:
 			Rect2(0, _ground_y, world_width(), 16),
 			-5
 		)
-		_add_prop("res://assets/environment/openings/door_wood.png", 624, _ground_y, -4, 1.0)
 		_add_world_label("LIBRARY", Vector2(600, 218), 12)
 		_add_entrance(
 			Vector2(640, _ground_y),
@@ -257,94 +256,23 @@ func _build_entrance_visuals() -> void:
 
 
 func _build_hill() -> void:
-	var steps := [
-		Vector2(0, 680),
-		Vector2(340, 640),
-		Vector2(680, 600),
-		Vector2(1020, 560),
-		Vector2(1360, 520),
-		Vector2(1700, 480),
-	]
-	for index in range(steps.size()):
-		var start: Vector2 = steps[index]
-		var end_x: float = steps[index + 1].x if index + 1 < steps.size() else 1800.0
-		var tile := Rect2(start.x, start.y, end_x - start.x + 40, world_height() - start.y)
-		_add_tile("res://assets/environment/tiles/tile_pit_ground_01.png", tile)
-		_add_rect(tile.position, Vector2(tile.size.x, 6), Color("9aa1ad"), -9)
-		_add_collision(tile)
-		for x in range(int(start.x) + 60, int(end_x), 120):
-			_add_prop("res://assets/environment/props/bones.png", x, start.y + 6.0, -7)
-	var rim := Rect2(1800, 440, world_width() - 1800, world_height() - 440)
-	_add_tile("res://assets/environment/tiles/tile_pit_ground_01.png", rim)
-	_add_collision(rim)
-	var lip := ColorRect.new()
-	lip.position = Vector2(1800, 436)
-	lip.size = Vector2(world_width() - 1800, 4)
-	lip.color = Color("9aa1ad")
-	lip.z_index = -4
-	add_child(lip)
-	for x in [1600.0, 1700.0]:
-		_add_prop("res://assets/environment/props/bones.png", x + 40, 440, -7)
-		_add_prop("res://assets/environment/props/bone_pile.png", x + 40, 440, -7, 1.0)
-	for x in [260.0, 760.0, 1180.0]:
-		_add_prop("res://assets/environment/street/dead_tree.png", x, _ground_at(x), -8, 2.0)
-	_build_crater_trigger()
-
-
-func _build_crater_trigger() -> void:
-	var area := Area2D.new()
-	area.collision_layer = 0
-	area.collision_mask = 2
-	var shape := CollisionShape2D.new()
-	var rectangle := RectangleShape2D.new()
-	rectangle.size = Vector2(40, 260)
-	shape.shape = rectangle
-	shape.position = Vector2(1820, 320)
-	area.add_child(shape)
-	area.body_entered.connect(_on_crater_reached)
-	add_child(area)
-
-
-func _on_crater_reached(_body: Node2D) -> void:
-	GameClock.stop()
-	var layer := CanvasLayer.new()
-	layer.layer = 20
-	add_child(layer)
-	var black := ColorRect.new()
-	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	black.color = Color(0.02, 0.02, 0.03, 1.0)
-	black.modulate.a = 0.0
-	layer.add_child(black)
-	var label := Label.new()
-	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 18)
-	label.modulate.a = 0.0
-	label.add_theme_color_override("font_color", Color("efc9a3"))
-	label.text = (
-		"The crater is full of the dead."
-		+ String.chr(10)
-		+ "They were here before the plague."
-		+ String.chr(10)
-		+ "Something answers from the dark."
+	_add_tile(
+		"res://assets/environment/tiles/tile_pit_ground_01.png",
+		Rect2(0, _ground_y, HILL_EDGE_X, world_height() - _ground_y)
 	)
-	layer.add_child(label)
-	var tween := create_tween()
-	tween.tween_property(black, "modulate:a", 1.0, 2.0)
-	tween.tween_property(label, "modulate:a", 1.0, 1.0)
-	await get_tree().create_timer(6.0).timeout
-	Router.goto("res://features/ending/ending.tscn")
-
-
-func _ground_at(x: float) -> float:
-	if kind != "hill":
-		return _ground_y
-	var floor := 680.0
-	for step in [340.0, 680.0, 1020.0, 1360.0, 1700.0, 1800.0]:
-		if x >= step:
-			floor -= 40.0
-	return floor
+	_add_rect(Vector2(0, _ground_y), Vector2(HILL_EDGE_X, 6), Color("9aa1ad"), -9)
+	_add_collision(Rect2(0, _ground_y, HILL_EDGE_X, 60))
+	_add_rect(
+		Vector2(HILL_EDGE_X, _ground_y),
+		Vector2(world_width() - HILL_EDGE_X, world_height() - _ground_y),
+		Color("07090d"),
+		-9
+	)
+	_add_collision(Rect2(HILL_EDGE_X - 16, 0, 16, world_height()))
+	for x in [260.0, 640.0, 920.0, 1080.0]:
+		_add_prop("res://assets/environment/props/bones.png", x, _ground_y + 6.0, -7)
+	_add_prop("res://assets/environment/street/dead_tree.png", 420, _ground_y, -8, 2.0)
+	_add_prop("res://assets/environment/street/dead_tree.png", 800, _ground_y, -8, 2.0)
 
 
 func _build_pickups() -> void:
@@ -379,17 +307,11 @@ func _build_pickups() -> void:
 
 func _build_exits() -> void:
 	var back := String(_region["back"])
-	_add_door(Vector2(40, _exit_ground(40)), "E  Go back", back, true)
+	_add_door(Vector2(40, _ground_y), "E  Go back", back, true)
 	var next := String(_region["next"])
 	if next != "":
 		var x := world_width() - 48.0
-		_add_door(Vector2(x, _exit_ground(x)), String(_region["next_prompt"]), next)
-
-
-func _exit_ground(x: float) -> float:
-	if kind == "hill":
-		return _ground_at(x)
-	return _ground_y
+		_add_door(Vector2(x, _ground_y), String(_region["next_prompt"]), next)
 
 
 func _add_door(position: Vector2, prompt: String, target: String, back: bool = false) -> void:
