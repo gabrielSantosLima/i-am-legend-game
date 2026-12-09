@@ -42,12 +42,12 @@ func _ready() -> void:
 	_create_generator(Vector2(660, 300))
 	var station := Area2D.new()
 	station.set_script(RESEARCH_SCRIPT)
-	station.position = Vector2(380, 300)
+	station.position = Vector2(70, 300)
 	add_child(station)
 	Events.ability_unlocked.connect(_on_ability_unlocked)
-	for x in [900.0, 1160.0, 1300.0]:
+	for x in [900.0, 1160.0, 1290.0]:
 		_create_pickup(Vector2(x, 300), "wood", 2, "res://assets/environment/props/wood_pile.png")
-	for x in [1020.0, 1340.0]:
+	for x in [1020.0, 1380.0]:
 		_create_pickup(Vector2(x, 300), "stone", 3, "res://assets/ui/icons/icon_stone.png")
 	_create_pickup(Vector2(1230.0, 300), "fuel", 1, "res://assets/environment/props/fuel_can.png")
 	_create_pickup(Vector2(1470.0, 300), "fuel", 1, "res://assets/environment/props/fuel_can.png")
@@ -55,9 +55,9 @@ func _ready() -> void:
 	for x in [1680.0, 1800.0]:
 		_create_pickup(Vector2(x, 300), "wood", 3, "res://assets/environment/props/wood_pile.png")
 	_create_pickup(Vector2(1860.0, 300), "fuel", 1, "res://assets/environment/props/fuel_can.png")
-	_create_pickup(Vector2(2200.0, 300), "stone", 4, "res://assets/ui/icons/icon_stone.png")
+	_create_pickup(Vector2(2160.0, 300), "stone", 4, "res://assets/ui/icons/icon_stone.png")
+	_create_pickup(Vector2(2250.0, 300), "iron", 4, "res://assets/ui/icons/icon_iron.png")
 	_create_pickup(Vector2(2320.0, 300), "fuel", 2, "res://assets/environment/props/fuel_can.png")
-	_create_pickup(Vector2(2360.0, 300), "iron", 4, "res://assets/ui/icons/icon_iron.png")
 	$Player.died.connect(_on_player_died)
 	Events.phase_changed.connect(_on_phase_changed)
 	Events.night_survived.connect(_on_night_survived)
@@ -127,12 +127,12 @@ func _build_world() -> void:
 		"res://features/world/explore/market_street.tscn"
 	)
 
-	_add_prop("res://assets/environment/props/sofa.png", 40, 300, -5)
-	_add_prop("res://assets/environment/props/rug.png", 50, 300, -7)
-	_add_prop("res://assets/environment/props/table.png", 160, 300, -5)
-	_add_prop("res://assets/environment/props/tv.png", 230, 300, -5)
+	_add_prop("res://assets/environment/props/sofa.png", 200, 302, -5, 1.0)
+	_add_prop("res://assets/environment/props/rug.png", 190, 300, -7)
+	_add_prop("res://assets/environment/props/table.png", 120, 300, -5)
+	_add_prop("res://assets/environment/props/tv.png", 330, 300, -4)
 	_add_prop("res://assets/environment/props/fireplace.png", 300, 300, -5)
-	_add_prop("res://assets/environment/props/lamp.png", 388, 300, -5)
+	_add_prop("res://assets/environment/props/lamp.png", 410, 300, -5)
 	_add_prop("res://assets/environment/props/bookshelf.png", 620, 300, -5)
 	_add_prop("res://assets/environment/props/crate.png", 668, 300, -5)
 	_add_prop("res://assets/environment/props/poster.png", 96, 214, -6)
@@ -249,17 +249,13 @@ func _create_barricade(opening_id: String, kind: String, position: Vector2) -> v
 		var glass := Sprite2D.new()
 		glass.texture = load("res://assets/environment/street/sky_day.png")
 		glass.region_enabled = true
-		glass.region_rect = Rect2(200, 40, 96, 80)
+		glass.region_rect = Rect2(200, 40, 32, 32)
 		glass.position = position
 		glass.z_index = -10
 		add_child(glass)
-		var frame := Sprite2D.new()
-		frame.texture = load("res://assets/environment/openings/window_frame.png")
-		frame.scale = Vector2(0.25, 0.25)
-		frame.position = position
-		frame.z_index = -9
-		add_child(frame)
+
 	var barricade := Area2D.new()
+	barricade.z_index = -9
 	barricade.set_script(BARRICADE_SCRIPT)
 	barricade.opening_id = opening_id
 	barricade.kind = kind

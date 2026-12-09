@@ -11,7 +11,6 @@ func _ready() -> void:
 	$Layout/StartButton.pressed.connect(_on_start_pressed)
 	$Layout/ContinueButton.pressed.connect(_on_continue_pressed)
 	$Layout/SandboxButton.pressed.connect(_on_sandbox_pressed)
-	$Layout/QuitButton.pressed.connect(_on_quit_pressed)
 	$Layout/ContinueButton.visible = SaveService.has_slot(1)
 	var version: String = str(ProjectSettings.get_setting("application/config/version", "0.1.0"))
 	_version_label.text = "v%s" % version
@@ -34,7 +33,3 @@ func _on_continue_pressed() -> void:
 
 func _on_sandbox_pressed() -> void:
 	Router.goto(SANDBOX_SCENE)
-
-
-func _on_quit_pressed() -> void:
-	get_tree().quit()

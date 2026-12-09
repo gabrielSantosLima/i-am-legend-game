@@ -9,6 +9,7 @@ const RUN_SPEED := 150.0
 const JUMP_VELOCITY := -300.0
 const GRAVITY := 900.0
 const ATTACK_DAMAGE := 15
+const OUTLINE_SHADER := preload("res://features/tutorial/interact_outline.gdshader")
 
 const ANIMATIONS := {
 	"idle": 6,
@@ -42,6 +43,7 @@ var health := 100
 var _cooldowns := {"cross": 0.0, "garlic": 0.0, "vampiris": 0.0}
 var _one_shot := false
 var _last_prompt := ""
+var _highlighted: Node
 var _repair_target: Area2D
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
@@ -54,6 +56,7 @@ func _ready() -> void:
 	_build_frames()
 	_sprite.animation_finished.connect(_on_animation_finished)
 	Events.player_health_changed.emit(health, max_health)
+	Events.interaction_prompt_changed.emit("")
 
 
 func _physics_process(delta: float) -> void:
@@ -115,9 +118,26 @@ func _update_prompt() -> void:
 	var prompt := ""
 	if target != null:
 		prompt = str(target.get("prompt"))
+	if target != _highlighted:
+		_set_highlight(_highlighted, false)
+		_set_highlight(target, true)
+		_highlighted = target
 	if prompt != _last_prompt:
 		_last_prompt = prompt
 		Events.interaction_prompt_changed.emit(prompt)
+
+
+func _set_highlight(target: Node, on: bool) -> void:
+	if not is_instance_valid(target):
+		return
+	for child in target.get_children():
+		if child is Sprite2D:
+			if on:
+				var material := ShaderMaterial.new()
+				material.shader = OUTLINE_SHADER
+				child.material = material
+			else:
+				child.material = null
 
 
 func _attack() -> void:

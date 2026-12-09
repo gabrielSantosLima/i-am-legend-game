@@ -8,11 +8,13 @@ const TITLES := {
 	"library_key": "Library key",
 	"vampiris": "Vampiris",
 }
-const STUDY_SECONDS := 10.0
+const STUDY_SECONDS := 20.0
+const STUDY_RANGE := 90.0
 
 var prompt := "E  Study"
 
 var _researching := false
+var _studier: Node2D
 
 
 func _ready() -> void:
@@ -43,7 +45,7 @@ func _ready() -> void:
 	add_child(shape)
 
 
-func interact(_by: Node) -> void:
+func interact(by: Node) -> void:
 	if _researching:
 		return
 	var next := _next_research()
@@ -51,10 +53,20 @@ func interact(_by: Node) -> void:
 		Events.objective_changed.emit("All research is complete.")
 		return
 	_researching = true
+	_studier = by as Node2D
 	Events.objective_changed.emit("Researching %s..." % TITLES[next])
-	for index in range(int(STUDY_SECONDS * 10.0)):
+	var steps := int(STUDY_SECONDS * 10.0)
+	for index in range(steps):
 		await get_tree().create_timer(0.1).timeout
-		Events.research_progress_changed.emit(float(index + 1) / (STUDY_SECONDS * 10.0))
+		if (
+			not is_instance_valid(_studier)
+			or _studier.global_position.distance_to(global_position) > STUDY_RANGE
+		):
+			Events.research_progress_changed.emit(0.0)
+			Events.objective_changed.emit("Study stopped. Stay at the bench.")
+			_researching = false
+			return
+		Events.research_progress_changed.emit(float(index + 1) / steps)
 	GameState.complete_research(next)
 	Events.research_progress_changed.emit(0.0)
 	Events.ability_unlocked.emit(next)

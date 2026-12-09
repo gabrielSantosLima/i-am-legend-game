@@ -171,7 +171,10 @@ func _build_background() -> void:
 	else:
 		for x in [0, 640, 1280]:
 			for y in [0, 360]:
-				_add_sprite("res://assets/environment/street/pit_abandoned.png", Vector2(x, y), -30)
+				var backdrop := _add_sprite(
+					"res://assets/environment/street/pit_abandoned.png", Vector2(x, y), -30
+				)
+				backdrop.modulate = Color(1.35, 1.35, 1.4)
 
 
 func _build_props() -> void:
@@ -214,6 +217,13 @@ func _build_props() -> void:
 
 
 func _build_entrance_visuals() -> void:
+	if kind == "market_street" or kind == "library_street":
+		_add_rect(
+			Vector2(0, _ground_y + 16),
+			Vector2(world_width(), 360 - _ground_y - 16),
+			Color("1a1f2a"),
+			-6
+		)
 	if kind == "market_street":
 		_add_tile(
 			"res://assets/environment/tiles/tile_street_sidewalk_01.png",
@@ -260,6 +270,7 @@ func _build_hill() -> void:
 		var end_x: float = steps[index + 1].x if index + 1 < steps.size() else 1800.0
 		var tile := Rect2(start.x, start.y, end_x - start.x + 40, world_height() - start.y)
 		_add_tile("res://assets/environment/tiles/tile_pit_ground_01.png", tile)
+		_add_rect(tile.position, Vector2(tile.size.x, 6), Color("9aa1ad"), -9)
 		_add_collision(tile)
 		for x in range(int(start.x) + 60, int(end_x), 120):
 			_add_prop("res://assets/environment/props/bones.png", x, start.y + 6.0, -7)
