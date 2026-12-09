@@ -98,7 +98,6 @@ func _build_world() -> void:
 	_add_tile(
 		"res://assets/environment/tiles/tile_street_sidewalk_01.png", Rect2(760, 292, 1640, 68)
 	)
-	_add_tile("res://assets/environment/tiles/tile_house_wall_01.png", Rect2(760, 60, 40, 140))
 
 	var doorway := ColorRect.new()
 	doorway.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -107,15 +106,6 @@ func _build_world() -> void:
 	doorway.color = Color("07080c")
 	doorway.z_index = -6
 	add_child(doorway)
-	for x in [762.0, 796.0]:
-		var frame := ColorRect.new()
-		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		frame.position = Vector2(x, 234)
-		frame.size = Vector2(2, 66)
-		frame.color = Color("5a3d26")
-		frame.z_index = -5
-		add_child(frame)
-
 	_add_prop("res://assets/environment/house/facade.png", 800, 300, -12, 2.0)
 	_add_prop("res://assets/environment/house/fence.png", 960, 300, -8)
 	_add_prop("res://assets/environment/house/fence.png", 992, 300, -8)
