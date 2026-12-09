@@ -17,6 +17,7 @@ const REGIONS := {
 		"back": "res://features/tutorial/tutorial.tscn",
 		"next": "res://features/world/explore/library_street.tscn",
 		"next_prompt": "E  Follow the road to the library",
+		"target_x": 640.0,
 	},
 	"library_street":
 	{
@@ -27,6 +28,7 @@ const REGIONS := {
 		"back": "res://features/world/explore/market_street.tscn",
 		"next": "res://features/world/explore/hill.tscn",
 		"next_prompt": "E  Follow the road to the great pit",
+		"target_x": 640.0,
 	},
 	"market":
 	{
@@ -118,6 +120,10 @@ func _show_title() -> void:
 	if kind == "library_street" and GameState.is_researched("library_key"):
 		objective = "Enter the library."
 	Events.objective_changed.emit(objective)
+	var target := float(_region.get("target_x", -1.0))
+	if kind == "library_street" and not GameState.is_researched("library_key"):
+		target = -1.0
+	Events.objective_target_changed.emit(target if target >= 0.0 else NAN)
 	var layer := CanvasLayer.new()
 	layer.layer = 8
 	add_child(layer)

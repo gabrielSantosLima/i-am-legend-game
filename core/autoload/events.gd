@@ -22,6 +22,7 @@ signal ability_unlocked(ability_id: String)
 signal player_health_changed(current: int, maximum: int)
 
 signal objective_changed(text: String)
+signal objective_target_changed(x: float)
 signal interaction_prompt_changed(text: String)
 signal repair_progress_changed(progress: float)
 signal research_progress_changed(progress: float)

@@ -72,6 +72,7 @@ func _ready() -> void:
 	elif GameState.get_flag("has_dog", false):
 		_spawn_ally("dog")
 	Events.objective_changed.emit("Leave the house and gather wood outside.")
+	Events.objective_target_changed.emit(WORLD_WIDTH - 40.0)
 	if GameClock.is_night():
 		_on_phase_changed(DayCycle.Phase.NIGHT)
 
@@ -293,12 +294,26 @@ func _on_resource_changed(resource_id: String, amount: int) -> void:
 	if resource_id == "wood" and amount >= 5 and _stage == Stage.GATHER:
 		_stage = Stage.REPAIR
 		Events.objective_changed.emit("Return inside and repair the window with F.")
+		Events.objective_target_changed.emit(_nearest_unfinished_x())
 
 
 func _on_barricade_repaired() -> void:
 	if _stage != Stage.READY:
 		_stage = Stage.READY
 		Events.objective_changed.emit("Fortify all openings before 18:00.")
+	Events.objective_target_changed.emit(_nearest_unfinished_x())
+
+
+func _nearest_unfinished_x() -> float:
+	var best := NAN
+	var best_distance := INF
+	for child in get_children():
+		if child.has_method("set_repairing") and int(child.get("tier")) < Fortification.MAX_TIER:
+			var distance := absf(child.position.x - $Player.position.x)
+			if distance < best_distance:
+				best_distance = distance
+				best = child.position.x
+	return best
 
 
 func _on_phase_changed(phase: int) -> void:
