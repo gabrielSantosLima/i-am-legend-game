@@ -1,11 +1,9 @@
 extends CanvasLayer
-## HUD: segmented clock, objective, resources, quick slots, inventory and repair bar.
+## HUD: segmented clock, objective, resources, quick slots and repair bar.
 
 const TEXT := Color("c9ced6")
 const ACCENT := Color("efc9a3")
 const DIM := Color("93b4c4")
-const BORDER := Color("4a4f5c")
-const PANEL := Color("0e1118")
 const SLOT := Color("151a24")
 
 const QUICK_SLOTS := ["wood", "stakes"]
@@ -31,6 +29,7 @@ const ITEMS := {
 var _root: Control
 var _phase_label: Label
 var _objective_label: Label
+var _objective_bg: ColorRect
 var _wood_label: Label
 var _fuel_label: Label
 var _power_label: Label
@@ -47,9 +46,6 @@ var _ability_icons: Dictionary = {}
 var _fade: ColorRect
 var _quick_icons: Array[TextureRect] = []
 var _quick_counts: Array[Label] = []
-var _inventory_root: Control
-var _inventory_grid: GridContainer
-var _inventory_open := false
 
 
 func _ready() -> void:
@@ -63,7 +59,6 @@ func _ready() -> void:
 	Events.clock_ticked.connect(_on_clock_ticked)
 	Events.phase_changed.connect(_on_phase_changed)
 	Events.resource_changed.connect(_on_resource_changed)
-	Events.inventory_changed.connect(_on_inventory_changed)
 	Events.objective_changed.connect(_on_objective_changed)
 	Events.interaction_prompt_changed.connect(_on_prompt_changed)
 	Events.repair_progress_changed.connect(_on_repair_progress_changed)
@@ -118,12 +113,12 @@ func _build() -> void:
 		"Day phase", Vector2(20, 12), Vector2(120, 24), 16, DIM, HORIZONTAL_ALIGNMENT_LEFT
 	)
 
-	var objective_bg := ColorRect.new()
-	objective_bg.position = Vector2(150, 10)
-	objective_bg.size = Vector2(320, 26)
-	objective_bg.color = Color(0.03, 0.035, 0.05, 0.82)
-	objective_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.add_child(objective_bg)
+	_objective_bg = ColorRect.new()
+	_objective_bg.position = Vector2(150, 10)
+	_objective_bg.size = Vector2(320, 26)
+	_objective_bg.color = Color(0.03, 0.035, 0.05, 0.82)
+	_objective_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_objective_bg)
 	_objective_label = _label(
 		"", Vector2(156, 13), Vector2(308, 20), 14, ACCENT, HORIZONTAL_ALIGNMENT_CENTER
 	)
@@ -236,7 +231,7 @@ func _build() -> void:
 		_ability_icons[ability] = icon
 
 	_label(
-		"A/D move  Shift run  Space jump  E collect  F repair  I inventory  1/2/3 abilities",
+		"A/D move  Shift run  Space jump  E collect  F repair  1/2/3 abilities",
 		Vector2(96, 344),
 		Vector2(524, 14),
 		10,
@@ -244,75 +239,11 @@ func _build() -> void:
 		HORIZONTAL_ALIGNMENT_RIGHT
 	)
 
-	_build_inventory()
-
 	_fade = ColorRect.new()
 	_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_fade.color = Color(0.02, 0.02, 0.03, 1.0)
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_fade)
-
-
-func _build_inventory() -> void:
-	_inventory_root = Control.new()
-	_inventory_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_inventory_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_inventory_root.visible = false
-	_root.add_child(_inventory_root)
-
-	var dim := ColorRect.new()
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color(0, 0, 0, 0.68)
-	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_inventory_root.add_child(dim)
-
-	var panel_bg := ColorRect.new()
-	panel_bg.position = Vector2(150, 52)
-	panel_bg.size = Vector2(340, 268)
-	panel_bg.color = PANEL
-	_inventory_root.add_child(panel_bg)
-	_border(panel_bg.get_parent(), Rect2(150, 52, 340, 268), BORDER)
-
-	var title := _label(
-		"INVENTORY", Vector2(166, 62), Vector2(240, 22), 18, ACCENT, HORIZONTAL_ALIGNMENT_LEFT
-	)
-	title.reparent(_inventory_root)
-	title.position = Vector2(166, 62)
-	var hint := _label(
-		"I / Esc to close", Vector2(166, 296), Vector2(300, 16), 11, DIM, HORIZONTAL_ALIGNMENT_LEFT
-	)
-	hint.reparent(_inventory_root)
-	hint.position = Vector2(166, 296)
-
-	_inventory_grid = GridContainer.new()
-	_inventory_grid.columns = 5
-	_inventory_grid.position = Vector2(166, 92)
-	_inventory_grid.add_theme_constant_override("h_separation", 6)
-	_inventory_grid.add_theme_constant_override("v_separation", 6)
-	_inventory_root.add_child(_inventory_grid)
-
-
-func _border(parent: Node, rect: Rect2, color: Color) -> void:
-	var top := ColorRect.new()
-	top.position = rect.position
-	top.size = Vector2(rect.size.x, 1)
-	top.color = color
-	parent.add_child(top)
-	var bottom := ColorRect.new()
-	bottom.position = rect.position + Vector2(0, rect.size.y - 1)
-	bottom.size = Vector2(rect.size.x, 1)
-	bottom.color = color
-	parent.add_child(bottom)
-	var left := ColorRect.new()
-	left.position = rect.position
-	left.size = Vector2(1, rect.size.y)
-	left.color = color
-	parent.add_child(left)
-	var right := ColorRect.new()
-	right.position = rect.position + Vector2(rect.size.x - 1, 0)
-	right.size = Vector2(1, rect.size.y)
-	right.color = color
-	parent.add_child(right)
 
 
 func _make_slot(size: Vector2) -> Control:
@@ -367,76 +298,8 @@ func _fade_in() -> void:
 	tween.tween_property(_fade, "modulate:a", 0.0, 1.2)
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("inventory"):
-		if _inventory_open:
-			_close_inventory()
-		elif not get_tree().paused:
-			_open_inventory()
-		get_viewport().set_input_as_handled()
-	elif _inventory_open and event.is_action_pressed("pause"):
-		_close_inventory()
-		get_viewport().set_input_as_handled()
-
-
-func _open_inventory() -> void:
-	_inventory_open = true
-	_inventory_root.visible = true
-	get_tree().paused = true
-	_refresh_inventory()
-
-
-func _close_inventory() -> void:
-	_inventory_open = false
-	_inventory_root.visible = false
-	get_tree().paused = false
-
-
 func _item_count(item_id: String) -> int:
 	return int(GameState.resources.get(item_id, 0)) + int(GameState.inventory.get(item_id, 0))
-
-
-func _visible_items() -> Array[String]:
-	var result: Array[String] = []
-	for item_id: String in ITEMS:
-		if _item_count(item_id) > 0:
-			result.append(item_id)
-	result.sort()
-	return result
-
-
-func _refresh_inventory() -> void:
-	for child: Node in _inventory_grid.get_children():
-		child.queue_free()
-	var visible_items := _visible_items()
-	for index in range(20):
-		var slot := _make_slot(Vector2(58, 44))
-		_inventory_grid.add_child(slot)
-		if index >= visible_items.size():
-			continue
-		var item_id := visible_items[index]
-		var info: Array = ITEMS[item_id]
-		var icon := TextureRect.new()
-		icon.texture = load("res://assets/ui/icons/%s.png" % str(info[1]))
-		icon.position = Vector2(4, 4)
-		icon.size = Vector2(16, 16)
-		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		slot.add_child(icon)
-		var name := _label(
-			str(info[0]), Vector2(4, 24), Vector2(50, 12), 9, TEXT, HORIZONTAL_ALIGNMENT_LEFT
-		)
-		name.reparent(slot)
-		name.position = Vector2(4, 24)
-		var count := _label(
-			str(_item_count(item_id)),
-			Vector2(38, 2),
-			Vector2(16, 12),
-			10,
-			ACCENT,
-			HORIZONTAL_ALIGNMENT_RIGHT
-		)
-		count.reparent(slot)
-		count.position = Vector2(38, 2)
 
 
 func _refresh_quick_slots() -> void:
@@ -467,18 +330,17 @@ func _on_resource_changed(resource_id: String, amount: int) -> void:
 	elif resource_id == "fuel":
 		_fuel_label.text = str(amount)
 	_refresh_quick_slots()
-	if _inventory_open:
-		_refresh_inventory()
-
-
-func _on_inventory_changed(_item_id: String, _amount: int) -> void:
-	_refresh_quick_slots()
-	if _inventory_open:
-		_refresh_inventory()
 
 
 func _on_objective_changed(text: String) -> void:
 	_objective_label.text = text
+	var font := _objective_label.get_theme_font("font")
+	var text_width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+	var width := clampf(text_width + 24.0, 320.0, 480.0)
+	_objective_bg.size.x = width
+	_objective_bg.position.x = 310.0 - width / 2.0
+	_objective_label.position.x = _objective_bg.position.x + 6.0
+	_objective_label.size.x = width - 12.0
 
 
 func _on_prompt_changed(text: String) -> void:

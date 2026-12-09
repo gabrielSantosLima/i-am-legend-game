@@ -1,8 +1,6 @@
 extends Area2D
 ## Edge of a region that leads to another region.
 
-const DOOR_TEXTURE := preload("res://assets/environment/openings/door_wood.png")
-
 @export var target_scene := "res://features/tutorial/tutorial.tscn"
 @export var prompt := "E  Return to the street"
 @export var requires_key := false
@@ -13,11 +11,6 @@ func _ready() -> void:
 	collision_mask = 0
 	monitoring = false
 	monitorable = true
-	var sprite := Sprite2D.new()
-	sprite.texture = DOOR_TEXTURE
-	sprite.centered = false
-	sprite.position = Vector2(-16, -64)
-	add_child(sprite)
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
 	rect.size = Vector2(56, 90)

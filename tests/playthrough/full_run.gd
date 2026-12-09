@@ -26,7 +26,6 @@ const RESEARCH_ORDER := ["cross", "garlic", "library_key", "vampiris"]
 
 var _checks := 0
 var _failures: Array[String] = []
-var _targets: Array[float] = []
 
 
 func _initialize() -> void:
@@ -35,9 +34,6 @@ func _initialize() -> void:
 
 func _run() -> void:
 	await _wait(0.5)
-	root.get_node("Events").objective_target_changed.connect(
-		func(x: float) -> void: _targets.append(x)
-	)
 	await _test_death()
 	await _test_full_run()
 	print("PLAYTHROUGH %d checks, %d failures" % [_checks, _failures.size()])
@@ -136,7 +132,6 @@ func _test_full_run() -> void:
 	await _goto(TUTORIAL)
 	var house: Node = current_scene
 	var player: Node2D = house.get_node("Player")
-	_check(_targets.has(WORLD_WIDTH - 40.0), "arrow points to the house exit at the start")
 
 	for resource in ["wood", "stone", "iron", "fuel"]:
 		state.add_resource(resource, 60)
@@ -167,7 +162,6 @@ func _test_full_run() -> void:
 	player.position.x = WORLD_WIDTH - 60.0
 	await _use_door(house, RETURN_PATH, WORLD_WIDTH - 40.0)
 	_check(current_scene.scene_file_path == MARKET_STREET, "house exit leads to the market")
-	_check(_targets.has(640.0), "arrow points to the market entrance")
 	var street: Node = current_scene
 	street.get_node("Player").position.x = 640.0
 	await _use_door(street, ENTRANCE_PATH, 640.0)

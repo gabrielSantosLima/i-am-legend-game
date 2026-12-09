@@ -17,7 +17,6 @@ const REGIONS := {
 		"back": "res://features/tutorial/tutorial.tscn",
 		"next": "res://features/world/explore/library_street.tscn",
 		"next_prompt": "E  Follow the road to the library",
-		"target_x": 640.0,
 	},
 	"library_street":
 	{
@@ -28,7 +27,6 @@ const REGIONS := {
 		"back": "res://features/world/explore/market_street.tscn",
 		"next": "res://features/world/explore/hill.tscn",
 		"next_prompt": "E  Follow the road to the great pit",
-		"target_x": 640.0,
 	},
 	"market":
 	{
@@ -54,6 +52,7 @@ const REGIONS := {
 	{
 		"width": 1840.0,
 		"height": 720.0,
+		"ground_y": 236.0,
 		"title": "The Great Pit",
 		"objective": "The pit is full of the dead. They were here before the plague.",
 		"back": "res://features/world/explore/library_street.tscn",
@@ -120,10 +119,6 @@ func _show_title() -> void:
 	if kind == "library_street" and GameState.is_researched("library_key"):
 		objective = "Enter the library."
 	Events.objective_changed.emit(objective)
-	var target := float(_region.get("target_x", -1.0))
-	if kind == "library_street" and not GameState.is_researched("library_key"):
-		target = -1.0
-	Events.objective_target_changed.emit(target if target >= 0.0 else NAN)
 	var layer := CanvasLayer.new()
 	layer.layer = 8
 	add_child(layer)
@@ -268,15 +263,24 @@ func _build_hill() -> void:
 	)
 	_add_rect(Vector2(0, _ground_y), Vector2(HILL_EDGE_X, 6), Color("9aa1ad"), -9)
 	_add_collision(Rect2(0, _ground_y, HILL_EDGE_X, 60))
-	_add_rect(
-		Vector2(HILL_EDGE_X, _ground_y),
-		Vector2(world_width() - HILL_EDGE_X, world_height() - _ground_y),
-		Color("07090d"),
-		-9
-	)
+	var pit_width := world_width() - HILL_EDGE_X
+	var strata := [
+		[_ground_y, 10.0, Color("2b3242")],
+		[_ground_y + 10.0, 14.0, Color("1d2330")],
+		[_ground_y + 24.0, 16.0, Color("141922")],
+		[_ground_y + 40.0, world_height() - _ground_y - 40.0, Color("07090d")],
+	]
+	for band: Array in strata:
+		_add_rect(Vector2(HILL_EDGE_X, band[0]), Vector2(pit_width, band[1]), band[2] as Color, -9)
+	for x in [1184.0, 1198.0, 1214.0, 1232.0, 1248.0, 1266.0]:
+		_add_rect(Vector2(x, _ground_y + 3.0 + fmod(x, 5.0)), Vector2(10, 5), Color("3a4150"), -8)
 	_add_collision(Rect2(HILL_EDGE_X - 16, 0, 16, world_height()))
 	for x in [260.0, 640.0, 920.0, 1080.0]:
 		_add_prop("res://assets/environment/props/bones.png", x, _ground_y + 6.0, -7)
+	for x in [1196.0, 1218.0, 1240.0, 1262.0]:
+		_add_prop("res://assets/environment/props/bones.png", x, _ground_y + 40.0, -7)
+	for x in [1206.0, 1250.0]:
+		_add_prop("res://assets/environment/props/bone_pile.png", x, _ground_y + 56.0, -7)
 	_add_prop("res://assets/environment/street/dead_tree.png", 420, _ground_y, -8, 2.0)
 	_add_prop("res://assets/environment/street/dead_tree.png", 800, _ground_y, -8, 2.0)
 

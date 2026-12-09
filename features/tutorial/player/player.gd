@@ -10,7 +10,6 @@ const JUMP_VELOCITY := -300.0
 const GRAVITY := 900.0
 const ATTACK_DAMAGE := 15
 const OUTLINE_SHADER := preload("res://features/tutorial/interact_outline.gdshader")
-const OBJECTIVE_ARROW := preload("res://features/tutorial/player/objective_arrow.gd")
 
 const ANIMATIONS := {
 	"idle": 6,
@@ -56,7 +55,6 @@ func _ready() -> void:
 	health = max_health
 	_build_frames()
 	_sprite.animation_finished.connect(_on_animation_finished)
-	add_child(OBJECTIVE_ARROW.new())
 	Events.player_health_changed.emit(health, max_health)
 	Events.interaction_prompt_changed.emit("")
 

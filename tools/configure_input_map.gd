@@ -12,7 +12,6 @@ const ACTIONS := {
 	"ability_cross": [KEY_1],
 	"ability_garlic": [KEY_2],
 	"ability_vampiris": [KEY_3],
-	"inventory": [KEY_I],
 	"pause": [KEY_ESCAPE],
 }
 
