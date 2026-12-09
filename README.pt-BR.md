@@ -18,15 +18,6 @@ recursos e pesquisar os vampiros; cada noite é usada para defender uma casa
 fortificada até o amanhecer. É voltado para jogadores que gostam de jogos de
 sobrevivência e defesa de torres.
 
-## Status
-
-Protótipo jogável de campanha. O loop da casa inclui fortificação em níveis,
-gerador com combustível, combate com estaca, ondas noturnas, pesquisa com
-habilidades e dois aliados. O mundo é dividido em regiões conectadas: a casa
-fortificada e sua rua, depois o mercado, depois a biblioteca e por fim o monte
-que sobe até a cratera onde a história termina. Cada região é montada com
-objetos e a run salva automaticamente para continuar pelo menu.
-
 ## Requisitos
 
 - Godot 4.7.2 stable, para abrir e executar o projeto.

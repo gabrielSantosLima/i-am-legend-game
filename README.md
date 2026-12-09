@@ -17,15 +17,6 @@ resources and researching the vampires; each night is spent defending a
 fortified house until sunrise. It is aimed at players who enjoy survival and
 tower-defense games.
 
-## Status
-
-Playable campaign prototype. The house loop includes fortification tiers, a fuel
-generator, stake combat, night waves, research with abilities and two allies.
-The world is split into connected regions: the fortified house and its street,
-then the market, then the library, then the hill that climbs to the crater where
-the story ends. Every region is assembled from objects and the run auto-saves so
-it can be continued from the menu.
-
 ## Requirements
 
 - Godot 4.7.2 stable, to open and run the project.

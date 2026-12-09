@@ -18,16 +18,6 @@ recolectar recursos e investigar a los vampiros; cada noche se usa para defender
 una casa fortificada hasta el amanecer. Está dirigido a jugadores que disfrutan
 de juegos de supervivencia y defensa de torres.
 
-## Status
-
-Prototipo jugable de campaña. El bucle de la casa incluye fortificación por
-niveles, un generador con combustible, combate con estaca, oleadas nocturnas,
-investigación con habilidades y dos aliados. El mundo se divide en regiones
-conectadas: la casa fortificada y su calle, luego el mercado, luego la
-biblioteca y por último el monte que sube hasta el cráter donde termina la
-historia. Cada región está montada con objetos y la partida se guarda
-automáticamente para continuar desde el menú.
-
 ## Requisitos
 
 - Godot 4.7.2 stable, para abrir y ejecutar el proyecto.
