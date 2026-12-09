@@ -5,7 +5,6 @@ const ASSET_DIR := "res://assets/characters/vampire/"
 const ANIMATIONS := {"idle": 4, "walk": 4, "attack": 4, "burn": 4}
 const ATTACK_RANGE := 14.0
 const ATTACK_COOLDOWN := 1.2
-const AGGRO_RANGE := 110.0
 const CHASE_SPEED := 34.0
 const GENERATOR_DAMAGE := 5.0
 
@@ -66,10 +65,7 @@ func _physics_process(delta: float) -> void:
 	)
 	var player_valid := player != null and is_instance_valid(player)
 	var generator_valid := generator != null and is_instance_valid(generator)
-	var chasing := (
-		player_valid
-		and (not barricade_up or absf(player.global_position.x - position.x) < AGGRO_RANGE)
-	)
+	var chasing := player_valid and not barricade_up
 	var target: Node = null
 	if chasing:
 		target = player
