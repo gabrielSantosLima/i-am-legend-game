@@ -1,4 +1,7 @@
-"""Generate the game's sound effects and loopable music as mono 16-bit WAV.
+"""Generate the game's synthesized sound effects as mono 16-bit WAV.
+
+Music is not generated here: the tracks are CC0 files listed in
+docs/design/ASSET_LICENSES.md.
 
 Everything is synthesized here, so the files carry no third-party license.
 Run from the project root: python tools/audio/generate_audio.py
@@ -86,10 +89,7 @@ def main() -> None:
     write_wav("sfx_pickup", blips([660.0, 880.0], 0.07))
     write_wav("sfx_dawn", sweep(220.0, 660.0, 1.2, 2.0))
     write_wav("sfx_night", sweep(330.0, 110.0, 1.2, 2.0))
-    # Integer frequencies and integer LFO cycles over the loop length keep the seam clean.
-    write_wav("music_day", pad([110.0, 165.0, 220.0], 16.0, 1.0))
-    write_wav("music_night", pad([98.0, 117.0, 147.0], 16.0, 1.0))
-    print("audio written to", OUT_DIR)
+    print("sound effects written to", OUT_DIR)
 
 
 if __name__ == "__main__":
