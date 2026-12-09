@@ -102,16 +102,16 @@ func _build_world() -> void:
 
 	var doorway := ColorRect.new()
 	doorway.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	doorway.position = Vector2(760, 200)
-	doorway.size = Vector2(40, 100)
+	doorway.position = Vector2(764, 236)
+	doorway.size = Vector2(32, 64)
 	doorway.color = Color("07080c")
 	doorway.z_index = -6
 	add_child(doorway)
-	for x in [758.0, 798.0]:
+	for x in [762.0, 796.0]:
 		var frame := ColorRect.new()
 		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		frame.position = Vector2(x, 198)
-		frame.size = Vector2(2, 102)
+		frame.position = Vector2(x, 234)
+		frame.size = Vector2(2, 66)
 		frame.color = Color("5a3d26")
 		frame.z_index = -5
 		add_child(frame)
@@ -265,7 +265,7 @@ func _create_barricade(opening_id: String, kind: String, position: Vector2) -> v
 		add_child(glass)
 
 	var barricade := Area2D.new()
-	barricade.z_index = -9
+	barricade.z_index = -4
 	barricade.set_script(BARRICADE_SCRIPT)
 	barricade.opening_id = opening_id
 	barricade.kind = kind
