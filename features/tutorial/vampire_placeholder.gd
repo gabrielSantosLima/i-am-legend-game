@@ -14,6 +14,7 @@ const GENERATOR_DAMAGE := 5.0
 var player: Node2D
 var barricade: Area2D
 var generator: Area2D
+var door: Area2D
 
 var health := 30.0
 var _sprite: AnimatedSprite2D
@@ -22,10 +23,13 @@ var _stun := 0.0
 var _cooldown := 0.0
 
 
-func setup(target_player: Node2D, target_barricade: Area2D, target_generator: Area2D) -> void:
+func setup(
+	target_player: Node2D, target_barricade: Area2D, target_generator: Area2D, target_door: Area2D
+) -> void:
 	player = target_player
 	barricade = target_barricade
 	generator = target_generator
+	door = target_door
 
 
 func _ready() -> void:
@@ -60,17 +64,16 @@ func _physics_process(delta: float) -> void:
 	modulate = Color.WHITE
 	_cooldown = maxf(_cooldown - delta, 0.0)
 
-	var barricade_up: bool = (
-		barricade != null and is_instance_valid(barricade) and barricade.is_up()
-	)
 	var player_valid := player != null and is_instance_valid(player)
 	var generator_valid := generator != null and is_instance_valid(generator)
-	var chasing := player_valid and not barricade_up
+	var barrier := _blocking_barrier()
+	var barrier_up := _is_up(barrier)
+	var chasing := player_valid and not barrier_up
 	var target: Node = null
 	if chasing:
 		target = player
-	elif barricade_up:
-		target = barricade
+	elif barrier_up:
+		target = barrier
 	elif generator_valid:
 		target = generator
 	elif player_valid:
@@ -78,7 +81,7 @@ func _physics_process(delta: float) -> void:
 
 	var target_x := position.x
 	if target != null:
-		target_x = target.global_position.x + (30.0 if target == barricade else 0.0)
+		target_x = target.global_position.x + (30.0 if target == barrier else 0.0)
 	var dx := target_x - position.x
 	if absf(dx) > ATTACK_RANGE:
 		position.x += signf(dx) * (CHASE_SPEED if chasing else speed) * delta
@@ -88,12 +91,23 @@ func _physics_process(delta: float) -> void:
 		_sprite.play("attack")
 		if _cooldown <= 0.0:
 			_cooldown = ATTACK_COOLDOWN
-			_strike(target)
+			_strike(target, barrier)
 
 
-func _strike(target: Node) -> void:
-	if target == barricade:
-		barricade.take_damage(6.0)
+func _blocking_barrier() -> Area2D:
+	if door != null and is_instance_valid(door) and _is_up(door):
+		if barricade != door and position.x > door.global_position.x:
+			return door
+	return barricade
+
+
+func _is_up(target: Area2D) -> bool:
+	return target != null and is_instance_valid(target) and target.is_up()
+
+
+func _strike(target: Node, barrier: Area2D) -> void:
+	if target == barrier and barrier != null:
+		barrier.take_damage(6.0)
 	elif target == generator:
 		generator.take_damage(GENERATOR_DAMAGE)
 	elif target == player and player.has_method("take_damage"):

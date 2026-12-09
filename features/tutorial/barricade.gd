@@ -22,6 +22,8 @@ var _sprite: Sprite2D
 var _repairing := false
 var _progress := 0.0
 var _shape: CollisionShape2D
+var _bar_back: ColorRect
+var _bar_fill: ColorRect
 
 
 func _ready() -> void:
@@ -38,6 +40,19 @@ func _ready() -> void:
 	rect.size = Vector2(40, 44) if kind == "window" else Vector2(36, 64)
 	_shape.shape = rect
 	add_child(_shape)
+	var bar_y := -22.0 if kind == "window" else -38.0
+	_bar_back = ColorRect.new()
+	_bar_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bar_back.position = Vector2(-14, bar_y)
+	_bar_back.size = Vector2(28, 3)
+	_bar_back.color = Color("1a1f2a")
+	add_child(_bar_back)
+	_bar_fill = ColorRect.new()
+	_bar_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bar_fill.position = Vector2(-14, bar_y)
+	_bar_fill.size = Vector2(28, 3)
+	_bar_fill.color = Color("6fbf73")
+	add_child(_bar_fill)
 	_refresh()
 
 
@@ -49,6 +64,7 @@ func _refresh() -> void:
 	var textures: Array = TIER_TEXTURES.get(kind, TIER_TEXTURES["window"])
 	_sprite.texture = load("res://assets/environment/openings/%s.png" % str(textures[tier]))
 	prompt = _build_prompt()
+	_update_bar()
 
 
 func _build_prompt() -> String:
@@ -115,10 +131,28 @@ func _complete() -> void:
 	repaired.emit()
 
 
+func _update_bar() -> void:
+	var show_bar := tier > 0
+	_bar_back.visible = show_bar
+	_bar_fill.visible = show_bar
+	if not show_bar:
+		return
+	var ratio := clampf(hit_points / maxf(max_hit_points, 1.0), 0.0, 1.0)
+	_bar_fill.size.x = 28.0 * ratio
+	if ratio > 0.5:
+		_bar_fill.color = Color("6fbf73")
+	elif ratio > 0.25:
+		_bar_fill.color = Color("e0b050")
+	else:
+		_bar_fill.color = Color("c05050")
+
+
 func take_damage(amount: float) -> void:
 	if tier <= 0:
 		return
 	hit_points = maxf(hit_points - amount, 0.0)
+	if hit_points > 0.0:
+		_update_bar()
 	if hit_points <= 0.0:
 		tier = 0
 		hit_points = 0.0

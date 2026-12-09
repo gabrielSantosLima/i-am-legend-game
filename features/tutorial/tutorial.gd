@@ -24,6 +24,7 @@ var _night := false
 var _wave_timer := 0.0
 var _night_seconds := 0.0
 var _generator: Area2D
+var _front_door: Area2D
 var _power_timer := 0.0
 var _barricades: Array[Area2D] = []
 
@@ -271,6 +272,8 @@ func _create_barricade(opening_id: String, kind: String, position: Vector2) -> v
 	barricade.kind = kind
 	barricade.position = position
 	barricade.connect("repaired", _on_barricade_repaired)
+	if opening_id == "front_door":
+		_front_door = barricade
 	add_child(barricade)
 	_barricades.append(barricade)
 
@@ -448,7 +451,7 @@ func _spawn_enemy(x: float) -> void:
 	var enemy := ENEMY_SCENE.instantiate()
 	enemy.position = Vector2(x, GROUND_Y)
 	var target_barricade: Area2D = _barricades[randi_range(0, _barricades.size() - 1)]
-	enemy.setup($Player, target_barricade, _generator)
+	enemy.setup($Player, target_barricade, _generator, _front_door)
 	_enemies.add_child(enemy)
 
 
