@@ -4,6 +4,7 @@ extends Node2D
 const PICKUP_SCRIPT := preload("res://features/tutorial/wood_pickup.gd")
 const DOOR_SCRIPT := preload("res://features/world/explore/return_door.gd")
 const ENTRANCE_SCRIPT := preload("res://features/world/explore/entrance_door.gd")
+const FALLEN_VAMPIRE_SCRIPT := preload("res://features/world/explore/fallen_vampire.gd")
 const GROUND_Y := 300.0
 const HILL_EDGE_X := 1180.0
 
@@ -188,6 +189,7 @@ func _build_props() -> void:
 	elif kind == "market":
 		for x in [220.0, 330.0, 440.0, 820.0, 930.0, 1040.0]:
 			_add_prop("res://assets/environment/props/market_shelf.png", x, _ground_y, -5, 1.5)
+		_add_fallen_vampire(Vector2(1010, _ground_y))
 		for x in [280.0, 880.0, 1060.0]:
 			_add_prop(
 				"res://assets/environment/props/market_awning.png", x, _ground_y - 76, -6, 1.5
@@ -307,6 +309,10 @@ func _build_pickups() -> void:
 		)
 		_create_pickup(Vector2(700, _ground_y), "stone", 4, "res://assets/ui/icons/icon_stone.png")
 		_create_pickup(Vector2(1120, _ground_y), "iron", 3, "res://assets/ui/icons/icon_iron.png")
+		if GameState.resource_amount("stakes") == 0:
+			_create_pickup(
+				Vector2(1060, _ground_y), "stakes", 1, "res://assets/ui/icons/icon_stake.png"
+			)
 	elif kind == "library":
 		_create_pickup(Vector2(250, _ground_y), "book", 1, "res://assets/ui/icons/icon_book.png")
 		_create_pickup(Vector2(430, _ground_y), "book", 1, "res://assets/ui/icons/icon_book.png")
@@ -322,6 +328,13 @@ func _build_exits() -> void:
 	if next != "":
 		var x := world_width() - 48.0
 		_add_door(Vector2(x, _ground_y), String(_region["next_prompt"]), next)
+
+
+func _add_fallen_vampire(position: Vector2) -> void:
+	var vampire := Area2D.new()
+	vampire.set_script(FALLEN_VAMPIRE_SCRIPT)
+	vampire.position = position
+	add_child(vampire)
 
 
 func _add_door(position: Vector2, prompt: String, target: String, back: bool = false) -> void:
