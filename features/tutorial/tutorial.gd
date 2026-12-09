@@ -82,6 +82,7 @@ func _ready() -> void:
 
 func _build_world() -> void:
 	var background := ColorRect.new()
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	background.position = Vector2.ZERO
 	background.size = Vector2(760, 360)
 	background.color = Color("0e1118")
@@ -100,6 +101,7 @@ func _build_world() -> void:
 	_add_tile("res://assets/environment/tiles/tile_house_wall_01.png", Rect2(760, 60, 40, 140))
 
 	var doorway := ColorRect.new()
+	doorway.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	doorway.position = Vector2(760, 200)
 	doorway.size = Vector2(40, 100)
 	doorway.color = Color("07080c")
@@ -107,6 +109,7 @@ func _build_world() -> void:
 	add_child(doorway)
 	for x in [758.0, 798.0]:
 		var frame := ColorRect.new()
+		frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		frame.position = Vector2(x, 198)
 		frame.size = Vector2(2, 102)
 		frame.color = Color("5a3d26")
@@ -366,6 +369,7 @@ func _start_betrayal() -> void:
 	layer.layer = 20
 	add_child(layer)
 	var black := ColorRect.new()
+	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	black.color = Color(0.02, 0.02, 0.03, 1.0)
 	black.modulate.a = 0.0

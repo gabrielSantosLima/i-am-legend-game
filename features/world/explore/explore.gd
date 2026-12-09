@@ -361,6 +361,7 @@ func _add_entrance(
 
 func _add_rect(position: Vector2, size: Vector2, color: Color, z: int = 0) -> void:
 	var rect := ColorRect.new()
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rect.position = position
 	rect.size = size
 	rect.color = color

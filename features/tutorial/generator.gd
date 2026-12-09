@@ -28,11 +28,13 @@ func _ready() -> void:
 	shape.shape = rect
 	add_child(shape)
 	var bar_back := ColorRect.new()
+	bar_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bar_back.position = Vector2(-16, -48)
 	bar_back.size = Vector2(BAR_WIDTH, 4)
 	bar_back.color = Color("1a1f2a")
 	add_child(bar_back)
 	_bar_fill = ColorRect.new()
+	_bar_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_bar_fill.position = Vector2(-16, -48)
 	_bar_fill.size = Vector2(BAR_WIDTH, 4)
 	_bar_fill.color = Color("6fbf73")
