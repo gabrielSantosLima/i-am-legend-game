@@ -43,10 +43,12 @@ func _ready() -> void:
 
 func interact(_by: Node) -> void:
 	if GameState.resource_amount("fuel") <= 0:
+		Events.objective_changed.emit("The generator needs fuel. Find a fuel can.")
 		return
 	GameState.spend_resources({"fuel": 1})
 	GameState.set_flag("generator_time", float(GameState.get_flag("generator_time", 0.0)) + 90.0)
 	Events.power_changed.emit(true)
+	Events.objective_changed.emit("Generator refueled: 90 seconds of power.")
 
 
 func take_damage(amount: float) -> void:

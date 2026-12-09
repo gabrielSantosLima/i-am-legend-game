@@ -90,7 +90,7 @@ func _physics_process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
-		var target := _nearest_interactable()
+		var target := _nearest_interactable("interact")
 		if target != null and target.has_method("interact"):
 			target.interact(self)
 			_play_one_shot("interact")
@@ -109,11 +109,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-func _nearest_interactable() -> Area2D:
+func _nearest_interactable(method: String) -> Area2D:
 	var best: Area2D = null
 	var best_distance := INF
 	for area: Area2D in _sensor.get_overlapping_areas():
-		if not (area.has_method("interact") or area.has_method("set_repairing")):
+		if not area.has_method(method):
 			continue
 		var distance := global_position.distance_to(area.global_position)
 		if distance < best_distance:
@@ -123,7 +123,9 @@ func _nearest_interactable() -> Area2D:
 
 
 func _update_prompt() -> void:
-	var target := _nearest_interactable()
+	var target := _nearest_interactable("interact")
+	if target == null:
+		target = _nearest_interactable("set_repairing")
 	var prompt := ""
 	if target != null:
 		prompt = str(target.get("prompt"))
@@ -213,9 +215,7 @@ func take_damage(amount: int) -> void:
 
 
 func _update_repair() -> void:
-	var target := _nearest_interactable()
-	if target != null and not target.has_method("set_repairing"):
-		target = null
+	var target := _nearest_interactable("set_repairing")
 	if target != _repair_target:
 		if is_instance_valid(_repair_target):
 			_repair_target.set_repairing(false)
