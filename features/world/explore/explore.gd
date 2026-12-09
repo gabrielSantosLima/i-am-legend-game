@@ -91,6 +91,8 @@ func _place_player() -> void:
 	var player: CharacterBody2D = $Player
 	var from_right: bool = GameState.get_flag("region_entry", "left") == "right"
 	var spawn_x := world_width() - 140.0 if from_right else 140.0
+	if kind == "market" or kind == "library":
+		spawn_x = 80.0
 	if kind == "hill":
 		player.position = Vector2(spawn_x, _ground_at(spawn_x) - 4.0)
 	else:
@@ -111,7 +113,10 @@ func _on_phase_changed(phase: int) -> void:
 
 
 func _show_title() -> void:
-	Events.objective_changed.emit(String(_region["objective"]))
+	var objective := String(_region["objective"])
+	if kind == "library_street" and GameState.is_researched("library_key"):
+		objective = "Enter the library."
+	Events.objective_changed.emit(objective)
 	var layer := CanvasLayer.new()
 	layer.layer = 8
 	add_child(layer)
@@ -164,9 +169,9 @@ func _build_background() -> void:
 		)
 		_add_sprite("res://assets/environment/openings/window_wood.png", Vector2(520, 110), -12)
 	else:
-		_add_sprite("res://assets/environment/street/pit_abandoned.png", Vector2(0, 0), -30)
-		_add_sprite("res://assets/environment/street/pit_abandoned.png", Vector2(640, 0), -30)
-		_add_sprite("res://assets/environment/street/pit_abandoned.png", Vector2(1280, 0), -30)
+		for x in [0, 640, 1280]:
+			for y in [0, 360]:
+				_add_sprite("res://assets/environment/street/pit_abandoned.png", Vector2(x, y), -30)
 
 
 func _build_props() -> void:

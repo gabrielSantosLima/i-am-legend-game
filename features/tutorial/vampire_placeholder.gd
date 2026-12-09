@@ -28,16 +28,9 @@ func _ready() -> void:
 	position.y = 300.0
 	health = max_health
 	add_to_group("enemies")
-	var aura := Sprite2D.new()
-	aura.texture = load("res://assets/lighting/light_radial_soft.png")
-	aura.position = Vector2(0, -28)
-	aura.scale = Vector2(1.2, 1.2)
-	aura.modulate = Color(1.0, 0.25, 0.25, 0.35)
-	aura.z_index = -1
-	add_child(aura)
 	_sprite = AnimatedSprite2D.new()
-	_sprite.position = Vector2(0, -27)
-	_sprite.scale = Vector2(1.8, 1.8)
+	_sprite.position = Vector2(0, -23)
+	_sprite.scale = Vector2(1.5, 1.5)
 	add_child(_sprite)
 	_build_frames()
 	_sprite.play("walk")
@@ -46,9 +39,9 @@ func _ready() -> void:
 	hurtbox.collision_mask = 0
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
-	rect.size = Vector2(24, 46)
+	rect.size = Vector2(20, 40)
 	shape.shape = rect
-	shape.position = Vector2(0, -23)
+	shape.position = Vector2(0, -20)
 	hurtbox.add_child(shape)
 	add_child(hurtbox)
 
