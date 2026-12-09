@@ -1,31 +1,9 @@
 extends CanvasLayer
-## HUD: segmented clock, objective, resources, quick slots and repair bar.
+## HUD: segmented clock, objective, resources, abilities and repair bar.
 
 const TEXT := Color("c9ced6")
 const ACCENT := Color("efc9a3")
 const DIM := Color("93b4c4")
-const BORDER := Color("4a4f5c")
-const SLOT := Color("151a24")
-
-const QUICK_SLOTS := ["wood", "stakes"]
-const ITEMS := {
-	"wood": ["Wood", "icon_wood"],
-	"stone": ["Stone", "icon_stone"],
-	"iron": ["Iron", "icon_iron"],
-	"fuel": ["Fuel", "icon_fuel"],
-	"stakes": ["Stake", "icon_stake"],
-	"cross": ["Cross", "icon_cross"],
-	"garlic": ["Garlic", "icon_garlic"],
-	"garlic_bomb": ["Garlic bomb", "icon_garlic_bomb"],
-	"key": ["Library key", "icon_key"],
-	"book": ["Book", "icon_book"],
-	"letter": ["Letter", "icon_letter"],
-	"pills": ["Pills", "icon_pills"],
-	"medical": ["Medical kit", "icon_medical"],
-	"flashlight": ["Flashlight", "icon_flashlight"],
-	"battery": ["Battery", "icon_battery"],
-	"candle": ["Candle", "icon_candle"],
-}
 
 var _root: Control
 var _phase_label: Label
@@ -45,8 +23,6 @@ var _research_panel: ColorRect
 var _research_fill: ColorRect
 var _ability_icons: Dictionary = {}
 var _fade: ColorRect
-var _quick_icons: Array[TextureRect] = []
-var _quick_counts: Array[Label] = []
 
 
 func _ready() -> void:
@@ -74,7 +50,6 @@ func _ready() -> void:
 	_on_power_changed(false)
 	_on_prompt_changed("")
 	_on_repair_progress_changed(0.0)
-	_refresh_quick_slots()
 	_fade_in()
 
 
@@ -161,23 +136,6 @@ func _build() -> void:
 	_health_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_health_fill)
 
-	for index in range(2):
-		var slot := _make_slot(Vector2(30, 30))
-		slot.position = Vector2(276 + index * 36, 314)
-		_root.add_child(slot)
-		var icon := TextureRect.new()
-		icon.position = Vector2(7, 5)
-		icon.size = Vector2(16, 16)
-		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		slot.add_child(icon)
-		_quick_icons.append(icon)
-		var count := _label(
-			"0", Vector2(2, 18), Vector2(26, 10), 10, TEXT, HORIZONTAL_ALIGNMENT_RIGHT
-		)
-		count.reparent(slot)
-		count.position = Vector2(2, 18)
-		_quick_counts.append(count)
-
 	_prompt_panel = ColorRect.new()
 	_prompt_panel.position = Vector2(190, 44)
 	_prompt_panel.size = Vector2(260, 22)
@@ -247,37 +205,6 @@ func _build() -> void:
 	_root.add_child(_fade)
 
 
-func _make_slot(size: Vector2) -> Control:
-	var slot := Control.new()
-	slot.custom_minimum_size = size
-	slot.size = size
-	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var background := ColorRect.new()
-	background.size = size
-	background.color = SLOT
-	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	slot.add_child(background)
-	var top := ColorRect.new()
-	top.size = Vector2(size.x, 1)
-	top.color = BORDER
-	slot.add_child(top)
-	var bottom := ColorRect.new()
-	bottom.position = Vector2(0, size.y - 1)
-	bottom.size = Vector2(size.x, 1)
-	bottom.color = BORDER
-	slot.add_child(bottom)
-	var left := ColorRect.new()
-	left.size = Vector2(1, size.y)
-	left.color = BORDER
-	slot.add_child(left)
-	var right := ColorRect.new()
-	right.position = Vector2(size.x - 1, 0)
-	right.size = Vector2(1, size.y)
-	right.color = BORDER
-	slot.add_child(right)
-	return slot
-
-
 func _label(
 	text: String, position: Vector2, size: Vector2, font_size: int, color: Color, align: int
 ) -> Label:
@@ -299,18 +226,6 @@ func _fade_in() -> void:
 	tween.tween_property(_fade, "modulate:a", 0.0, 1.2)
 
 
-func _item_count(item_id: String) -> int:
-	return int(GameState.resources.get(item_id, 0)) + int(GameState.inventory.get(item_id, 0))
-
-
-func _refresh_quick_slots() -> void:
-	for index in range(_quick_icons.size()):
-		var item_id := str(QUICK_SLOTS[index])
-		var info: Array = ITEMS.get(item_id, ["", "icon_wood"])
-		_quick_icons[index].texture = load("res://assets/ui/icons/%s.png" % str(info[1]))
-		_quick_counts[index].text = str(_item_count(item_id))
-
-
 func _on_clock_ticked(_minute: int) -> void:
 	_time_label.text = GameClock.time_string()
 	_day_label.text = "Day %d" % GameClock.cycle.day_index
@@ -330,7 +245,6 @@ func _on_resource_changed(resource_id: String, amount: int) -> void:
 		_wood_label.text = str(amount)
 	elif resource_id == "fuel":
 		_fuel_label.text = str(amount)
-	_refresh_quick_slots()
 
 
 func _on_objective_changed(text: String) -> void:
