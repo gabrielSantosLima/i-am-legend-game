@@ -98,7 +98,7 @@ func _build_world() -> void:
 	_add_tile(
 		"res://assets/environment/tiles/tile_street_sidewalk_01.png", Rect2(760, 292, 1640, 68)
 	)
-	_add_tile("res://assets/environment/tiles/tile_house_wall_01.png", Rect2(760, 60, 40, 140))
+	_add_tile("res://assets/environment/tiles/tile_house_wall_01.png", Rect2(760, 60, 40, 176))
 
 	var doorway := ColorRect.new()
 	doorway.mouse_filter = Control.MOUSE_FILTER_IGNORE
