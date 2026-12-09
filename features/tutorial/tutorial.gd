@@ -252,9 +252,7 @@ func _create_pickup(
 func _create_barricade(opening_id: String, kind: String, position: Vector2) -> void:
 	if kind == "window":
 		var glass := Sprite2D.new()
-		glass.texture = load("res://assets/environment/street/sky_day.png")
-		glass.region_enabled = true
-		glass.region_rect = Rect2(200, 40, 32, 32)
+		glass.texture = load("res://assets/environment/openings/window_glass.png")
 		glass.position = position
 		glass.z_index = -10
 		add_child(glass)
